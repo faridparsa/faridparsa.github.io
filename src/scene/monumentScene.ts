@@ -119,6 +119,7 @@ const PALETTE = {
 };
 
 const TOP_WAIT_DURATION = 30;
+const INITIAL_TOP_WAIT_DURATION = 6;
 
 // Normalized (u, v) coordinates on the wide scroll cliff.jpg (1344x756)
 // The house is painted natively inside the artwork at u ∈ [0.460, 0.506], v ∈ [0.095, 0.145]
@@ -259,14 +260,14 @@ export class MonumentScene {
 
   private flights: Flight[] = [];
   private totalDist = 0;
-  private pathProgress = 0; // canonical mountain-independent position in [0, 1]
+  private pathProgress = 1; // canonical mountain-independent position in [0, 1]
 
-  private state: ClimberState = 'CLIMBING_UP';
-  private stateTimer = 0;
+  private state: ClimberState = 'TOP_WAIT';
+  private stateTimer = TOP_WAIT_DURATION - INITIAL_TOP_WAIT_DURATION;
   private walkPhase = 0;
   private facing: 1 | -1 = -1;
   private currentSide: 'front' | 'back' = 'front';
-  private uvPos: Vec2 = { x: PATH_START[0], y: PATH_START[1] };
+  private uvPos: Vec2 = { x: CHAIR_POS.u, y: CHAIR_POS.v };
 
   // Slow, contemplative, vision-aware climbing rhythm
   private paceMultiplier = 0.85;
