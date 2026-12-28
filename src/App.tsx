@@ -10,7 +10,7 @@ const EMAIL = 'farid.parsa@outlook.com';
 
 export const PANEL_TEXT = {
   title: 'Farid Parsa',
-  body: 'Independent systems researcher in New Bedford, MA. Studying local-first software, human-AI control, and technology management.',
+  body: 'Systems researcher and builder in New Bedford, MA. Focused on local-first software, human-AI control, and technology management.',
 };
 
 export default function App() {
