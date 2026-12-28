@@ -728,13 +728,13 @@ export class MonumentScene {
     this.canvas.style.height = `${this.viewH}px`;
 
     const isWide = this.viewW >= 900;
-    // Scale the wide 16:9 scroll so the cliff tower has commanding height and aligns nicely right of the text panel
-    this.imgH = isWide ? this.viewH * 1.05 : this.viewH * 0.88;
+    // Scale the wide 16:9 scroll so the cliff tower has commanding height on desktop and clears the bottom slip on mobile
+    this.imgH = isWide ? this.viewH * 1.05 : this.viewH * 0.72;
     this.imgW = this.imgH * this.imgAspect;
 
     const cliffCenterScreenX = isWide ? this.viewW * 0.61 : this.viewW * 0.5;
     this.imgX = cliffCenterScreenX - 0.495 * this.imgW;
-    this.imgY = isWide ? -this.viewH * 0.01 : this.viewH * 0.01;
+    this.imgY = -this.viewH * 0.01;
 
     // Recompute live mountain-relative UV position every resize so she stays locked to the exact painted stair
     const s = this.samplePath(this.pathProgress, this.state === 'CLIMBING_DOWN');

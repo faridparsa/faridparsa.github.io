@@ -90,7 +90,8 @@ export default function App() {
       {/* Single quiet handmade paper slip */}
       <section
         aria-label="Introduction"
-        className="panel-enter pointer-events-none fixed bottom-5 left-4 right-4 z-10 isolate mx-auto max-w-[19.5rem] px-6 py-5 text-[#2a2824] md:bottom-auto md:left-[7vw] md:right-auto md:top-[30vh] md:mx-0 md:w-[19.5rem] md:max-w-none md:px-7 md:py-6"
+        onClick={stopPropagation}
+        className="panel-enter pointer-events-auto cursor-default fixed bottom-4 left-4 right-4 z-10 isolate mx-auto max-w-[19.5rem] px-5 py-4 text-[#2a2824] min-[900px]:bottom-auto min-[900px]:left-[7vw] min-[900px]:right-auto min-[900px]:top-[30vh] min-[900px]:mx-0 min-[900px]:w-[19.5rem] min-[900px]:max-w-none min-[900px]:px-7 min-[900px]:py-6"
       >
         {/* Torn handmade Xuan paper background (kept separate so text stays crisp) */}
         <div className="handmade-paper-sheet absolute inset-0 -z-10 overflow-hidden">
@@ -127,36 +128,51 @@ export default function App() {
 
         <nav
           aria-label="Links"
-          onClick={stopPropagation}
-          className="pointer-events-auto mt-4 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 border-t border-[#9e8e70]/35 pt-3 text-[0.8rem] font-medium tracking-[0.005em] text-[#3d3932]"
+          className="mt-4 border-t border-[#9e8e70]/35 pt-3"
         >
-          <a
-            href="https://faridparsa.github.io/shermanSt/"
-            className="border-b border-[#9e8e70]/55 pb-px transition-colors hover:border-[#23211c] hover:text-[#23211c]"
-          >
-            Sherman St
-          </a>
-          <a
-            href="https://faridparsa.github.io/oak/"
-            className="border-b border-[#9e8e70]/55 pb-px transition-colors hover:border-[#23211c] hover:text-[#23211c]"
-          >
-            Oak Studio
-          </a>
-          <a
-            href="https://github.com/faridparsa"
-            className="border-b border-[#9e8e70]/55 pb-px transition-colors hover:border-[#23211c] hover:text-[#23211c]"
-          >
-            GitHub
-          </a>
-          <button
-            type="button"
-            onClick={handleCopyEmail}
-            title="Copy email address"
-            aria-label="Copy email address to clipboard"
-            className="cursor-pointer border-b border-[#9e8e70]/55 bg-transparent p-0 pb-px font-sans text-[0.8rem] font-medium tracking-[0.005em] text-[#3d3932] transition-colors hover:border-[#23211c] hover:text-[#23211c]"
-          >
-            {copied ? 'Email copied' : 'Email'}
-          </button>
+          <div className="flex items-center gap-x-4 text-[0.8rem] font-medium tracking-[0.005em] text-[#3d3932]">
+            <a
+              href="https://github.com/faridparsa"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border-b border-[#9e8e70]/55 pb-px transition-colors hover:border-[#23211c] hover:text-[#23211c]"
+            >
+              GitHub
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              title="Copy email address"
+              aria-label="Copy email address to clipboard"
+              aria-live="polite"
+              className="cursor-pointer border-b border-[#9e8e70]/55 bg-transparent p-0 pb-px font-sans text-[0.8rem] font-medium tracking-[0.005em] text-[#3d3932] transition-colors hover:border-[#23211c] hover:text-[#23211c]"
+            >
+              {copied ? 'Email copied' : 'Email'}
+            </button>
+          </div>
+
+          <ul className="mt-2.5 flex flex-col items-start gap-y-1 text-[0.74rem] leading-[1.45] text-[#6b6457]">
+            <li>
+              <a
+                href="https://faridparsa.github.io/shermanSt/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-b border-[#9e8e70]/40 pb-px transition-colors hover:border-[#23211c] hover:text-[#23211c]"
+              >
+                Sherman St
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://faridparsa.github.io/oak/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-b border-[#9e8e70]/40 pb-px transition-colors hover:border-[#23211c] hover:text-[#23211c]"
+              >
+                Oak Studio
+              </a>
+            </li>
+          </ul>
         </nav>
       </section>
     </main>
