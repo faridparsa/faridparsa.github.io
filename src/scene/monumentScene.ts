@@ -120,8 +120,8 @@ const PALETTE = {
 
 const TOP_WAIT_DURATION = 30;
 
-// Normalized (u, v) coordinates on the wide scroll image_9d3fb1eb_b27db89f.jpg (1344x756)
-// The house is painted natively inside the photo at u ∈ [0.460, 0.506], v ∈ [0.095, 0.145]
+// Normalized (u, v) coordinates on the wide scroll cliff.jpg (1344x756)
+// The house is painted natively inside the artwork at u ∈ [0.460, 0.506], v ∈ [0.095, 0.145]
 const CHIMNEY_POS = { u: 0.4955, v: 0.0985 };
 const HOUSE_WINDOW_POS = { u: 0.4755, v: 0.1270 };
 const HOUSE_DOOR_POS = { u: 0.4925, v: 0.1315 };
@@ -129,7 +129,7 @@ const HOUSE_DOOR_POS = { u: 0.4925, v: 0.1315 };
 const TABLE_POS = { u: 0.4975, v: 0.1435 };
 const CHAIR_POS = { u: 0.5060, v: 0.1408 };
 
-// Exact climbing centerline extracted directly from the user's blue trace on screenshot_5_bc44ed03.png
+// Climbing centerline coordinates along the painted cliff stairs
 const RAW_FLIGHTS: Array<{
   pts: Array<[number, number]>;
   side: 'front' | 'back';
