@@ -91,7 +91,7 @@ export default function App() {
       <section
         aria-label="Introduction"
         onClick={stopPropagation}
-        className="panel-enter pointer-events-auto cursor-default fixed bottom-4 left-4 right-4 z-10 isolate mx-auto max-w-[19.5rem] px-5 py-4 text-[#2a2824] min-[900px]:bottom-auto min-[900px]:left-[7vw] min-[900px]:right-auto min-[900px]:top-[30vh] min-[900px]:mx-0 min-[900px]:w-[19.5rem] min-[900px]:max-w-none min-[900px]:px-7 min-[900px]:py-6"
+        className="panel-enter pointer-events-auto cursor-default fixed bottom-4 left-4 right-4 z-10 isolate mx-auto max-w-[24rem] px-6 py-5 text-[#2a2824] min-[900px]:bottom-auto min-[900px]:left-[6vw] min-[900px]:right-auto min-[900px]:top-[30vh] min-[900px]:mx-0 min-[900px]:w-[24rem] min-[900px]:max-w-none min-[900px]:px-8 min-[900px]:py-6"
       >
         {/* Torn handmade Xuan paper background (kept separate so text stays crisp) */}
         <div className="handmade-paper-sheet absolute inset-0 -z-10 overflow-hidden">
@@ -119,60 +119,64 @@ export default function App() {
           </svg>
         </div>
 
-        <h1 className="font-serif text-[1.45rem] font-normal leading-[1.22] tracking-[-0.015em] text-[#23211c] [text-wrap:balance]">
+        <h1 className="font-serif text-[1.5rem] font-medium leading-[1.24] tracking-[0.015em] text-[#23211c] [text-wrap:balance]">
           {PANEL_TEXT.title}
         </h1>
-        <p className="mt-2.5 text-[0.88rem] leading-[1.64] text-[#4b473f]">
+        <p className="mt-2.5 text-[0.9rem] leading-[1.7] text-[#454139]">
           {PANEL_TEXT.body}
         </p>
 
         <nav
           aria-label="Links"
-          className="mt-4 border-t border-[#9e8e70]/35 pt-3"
+          className="mt-4 flex items-start justify-between gap-4 border-t border-[#9e8e70]/35 pt-3"
         >
-          <div className="flex items-center gap-x-4 text-[0.8rem] font-medium tracking-[0.005em] text-[#3d3932]">
+          <div className="flex flex-col items-start">
             <a
               href="https://github.com/faridparsa"
               target="_blank"
               rel="noopener noreferrer"
-              className="border-b border-[#9e8e70]/55 pb-px transition-colors hover:border-[#23211c] hover:text-[#23211c]"
+              className="border-b border-[#9e8e70]/55 pb-px text-[0.84rem] font-medium tracking-[0.01em] text-[#2f2c26] transition-colors hover:border-[#23211c] hover:text-[#23211c]"
             >
               GitHub
             </a>
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              title="Copy email address"
-              aria-label="Copy email address to clipboard"
-              aria-live="polite"
-              className="cursor-pointer border-b border-[#9e8e70]/55 bg-transparent p-0 pb-px font-sans text-[0.8rem] font-medium tracking-[0.005em] text-[#3d3932] transition-colors hover:border-[#23211c] hover:text-[#23211c]"
-            >
-              {copied ? 'Email copied' : 'Email'}
-            </button>
+            <ul className="mt-1.5 flex flex-col items-start gap-y-0.5 text-[0.72rem] leading-[1.55] text-[#6b6457]">
+              <li>
+                <a
+                  href="https://faridparsa.github.io/shermanSt/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-baseline transition-colors hover:text-[#23211c]"
+                >
+                  <span className="text-[#9e8e70] transition-colors group-hover:text-[#23211c]">[</span>
+                  <span className="px-0.5">Sherman St</span>
+                  <span className="text-[#9e8e70] transition-colors group-hover:text-[#23211c]">]</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://faridparsa.github.io/oak/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-baseline transition-colors hover:text-[#23211c]"
+                >
+                  <span className="text-[#9e8e70] transition-colors group-hover:text-[#23211c]">[</span>
+                  <span className="px-0.5">Oak Studio</span>
+                  <span className="text-[#9e8e70] transition-colors group-hover:text-[#23211c]">]</span>
+                </a>
+              </li>
+            </ul>
           </div>
 
-          <ul className="mt-2.5 flex flex-col items-start gap-y-1 text-[0.74rem] leading-[1.45] text-[#6b6457]">
-            <li>
-              <a
-                href="https://faridparsa.github.io/shermanSt/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border-b border-[#9e8e70]/40 pb-px transition-colors hover:border-[#23211c] hover:text-[#23211c]"
-              >
-                Sherman St
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://faridparsa.github.io/oak/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border-b border-[#9e8e70]/40 pb-px transition-colors hover:border-[#23211c] hover:text-[#23211c]"
-              >
-                Oak Studio
-              </a>
-            </li>
-          </ul>
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            title="Copy email address"
+            aria-label="Copy email address to clipboard"
+            aria-live="polite"
+            className="cursor-pointer self-start border-b border-[#9e8e70]/55 bg-transparent p-0 pb-px font-serif text-[0.84rem] font-medium tracking-[0.01em] text-[#2f2c26] transition-colors hover:border-[#23211c] hover:text-[#23211c]"
+          >
+            {copied ? 'Email copied' : 'Email'}
+          </button>
         </nav>
       </section>
     </main>
