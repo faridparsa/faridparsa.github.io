@@ -32,14 +32,14 @@ export interface UpdateItem {
 
 export const PROFILE = {
   name: 'Farid Parsa',
-  role: 'Prospective Ph.D. Student (Fall 2027)',
+  role: 'Systems Researcher & Builder',
   location: 'New Bedford, Massachusetts',
   email: 'farid.parsa@outlook.com',
   github: 'https://github.com/faridparsa',
   headshotPath: '/headshot.jpg',
   initials: 'FP',
   bio: [
-    'I am a systems builder and researcher based in New Bedford, MA, preparing applications for Fall 2027 U.S. Ph.D. programs at the intersection of Computer Science, Information Systems, and Technology Management.',
+    'I am a systems researcher and builder based in New Bedford, MA, working at the intersection of Computer Science, Information Systems, and Technology Management.',
     'My work examines how people design, govern, and verify software built with autonomous AI agents. I focus on fail-closed execution boundaries for language-model tool use, human-in-the-loop control planes, and local-first authoring architectures.',
   ],
   interests: [
@@ -64,10 +64,6 @@ export const UPDATES: UpdateItem[] = [
     linkLabel: 'DOI',
     linkHref: 'https://doi.org/10.5281/zenodo.25047878',
   },
-  {
-    date: 'Fall 2027',
-    text: 'Applying to doctoral programs in Computer Science, Information Systems, and Engineering & Applied Science.',
-  },
 ];
 
 export const PROJECTS: ProjectItem[] = [
@@ -87,6 +83,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     links: [
       { label: 'Preprint (DOI)', href: 'https://doi.org/10.5281/zenodo.25657473' },
+      { label: 'Code', href: 'https://github.com/faridparsa/shermanSt' },
       { label: 'Project Page', href: 'https://faridparsa.github.io/shermanSt/' },
     ],
   },

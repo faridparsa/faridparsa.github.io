@@ -1,17 +1,16 @@
 import { useEffect, useState } from 'react';
-import { EDUCATION, PROFILE, PROJECTS, SKILLS, UPDATES } from './data/profile';
+import { PROFILE, PROJECTS, UPDATES } from './data/profile';
 
-type TabId = 'about' | 'research' | 'cv';
+type TabId = 'about' | 'research';
 
 const TABS: { id: TabId; label: string }[] = [
   { id: 'about', label: 'About' },
   { id: 'research', label: 'Research & Systems' },
-  { id: 'cv', label: 'CV' },
 ];
 
 function getTabFromHash(): TabId {
   const raw = window.location.hash.replace(/^#/, '').toLowerCase();
-  if (raw === 'research' || raw === 'cv' || raw === 'about') {
+  if (raw === 'research' || raw === 'about') {
     return raw;
   }
   return 'about';
@@ -148,16 +147,6 @@ export default function App() {
                   <span className="text-zinc-300 dark:text-zinc-700">/</span>
                   <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">
                     GitHub
-                  </a>
-                  <span className="text-zinc-300 dark:text-zinc-700">/</span>
-                  <a
-                    href="#cv"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      selectTab('cv');
-                    }}
-                  >
-                    CV
                   </a>
                 </div>
               </div>
@@ -327,115 +316,6 @@ export default function App() {
                 </article>
               ))}
             </div>
-          </div>
-        )}
-
-        {activeTab === 'cv' && (
-          <div className="space-y-8">
-            <section className="flex flex-wrap items-baseline justify-between gap-4 border-b border-zinc-200 pb-5 dark:border-zinc-800">
-              <div>
-                <h1 className="text-[1.6rem] font-semibold tracking-tight text-zinc-950 dark:text-white">
-                  Curriculum Vitae
-                </h1>
-                <p className="mt-1 text-[0.9rem] text-zinc-600 dark:text-zinc-400">
-                  {PROFILE.name} &middot; {PROFILE.location} &middot;{' '}
-                  <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="no-print cursor-pointer rounded border border-zinc-300 px-3 py-1.5 text-[0.84rem] font-medium text-zinc-700 hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-white"
-              >
-                Print / Save PDF
-              </button>
-            </section>
-
-            {/* Education */}
-            <section className="space-y-4">
-              <h2 className="text-[1.1rem] font-semibold tracking-tight text-zinc-950 dark:text-white">
-                Education
-              </h2>
-              <div className="space-y-5">
-                {EDUCATION.map((edu) => (
-                  <div key={edu.institution} className="space-y-1">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="font-semibold text-zinc-950 dark:text-white">
-                        {edu.institution}
-                      </h3>
-                      <span className="font-mono text-[0.82rem] text-zinc-500 dark:text-zinc-400">
-                        {edu.period}
-                      </span>
-                    </div>
-                    <p className="text-[0.92rem] text-zinc-700 dark:text-zinc-300">
-                      {edu.degree} &middot; {edu.location}
-                    </p>
-                    {edu.details.length > 0 && (
-                      <ul className="list-disc space-y-1 pl-5 text-[0.89rem] text-zinc-600 dark:text-zinc-400">
-                        {edu.details.map((line, i) => (
-                          <li key={i}>{line}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Technical & Research Projects */}
-            <section className="space-y-4 border-t border-zinc-200 pt-6 dark:border-zinc-800">
-              <h2 className="text-[1.1rem] font-semibold tracking-tight text-zinc-950 dark:text-white">
-                Technical &amp; research projects
-              </h2>
-              <div className="space-y-4">
-                {PROJECTS.map((project) => (
-                  <div key={project.id} className="space-y-1">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="font-semibold text-zinc-950 dark:text-white">
-                        {project.title} — <span className="font-normal text-zinc-700 dark:text-zinc-300">{project.subtitle}</span>
-                      </h3>
-                      <span className="font-mono text-[0.82rem] text-zinc-500 dark:text-zinc-400">
-                        {project.year}
-                      </span>
-                    </div>
-                    <p className="text-[0.9rem] text-zinc-700 dark:text-zinc-300">
-                      {project.summary}
-                    </p>
-                    {project.links.length > 0 && (
-                      <div className="flex flex-wrap gap-3 text-[0.84rem]">
-                        {project.links.map((link) => (
-                          <a
-                            key={link.label}
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            [{link.label}]
-                          </a>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Skills */}
-            <section className="space-y-3 border-t border-zinc-200 pt-6 dark:border-zinc-800">
-              <h2 className="text-[1.1rem] font-semibold tracking-tight text-zinc-950 dark:text-white">
-                Technical skills
-              </h2>
-              <dl className="space-y-2 text-[0.92rem]">
-                {SKILLS.map((skill) => (
-                  <div key={skill.group} className="flex flex-col gap-0.5 sm:flex-row sm:gap-3">
-                    <dt className="w-48 shrink-0 font-medium text-zinc-900 dark:text-zinc-100">
-                      {skill.group}:
-                    </dt>
-                    <dd className="text-zinc-700 dark:text-zinc-300">{skill.items}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
           </div>
         )}
       </main>
