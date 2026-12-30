@@ -4,19 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Farid Parsa</title>
-    <meta name="description" content="Farid Parsa—systems researcher and builder in New Bedford, MA, focused on local-first software, human-AI control, and technology management." />
+    <meta
+      name="description"
+      content="Farid Parsa — prospective Ph.D. student in New Bedford, MA working on human-AI software engineering, AI agent governance, local-first software, and technology management."
+    />
     <meta property="og:title" content="Farid Parsa" />
-    <meta property="og:description" content="Systems researcher and builder in New Bedford, MA. Focused on local-first software, human-AI control, and technology management." />
+    <meta
+      property="og:description"
+      content="Prospective Ph.D. student working on human-AI software engineering, AI agent governance, local-first software, and technology management."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://faridparsa.github.io/" />
-    <meta property="og:image" content="/assets/cliff.jpg" />
-    <meta property="og:image:width" content="1344" />
-    <meta property="og:image:height" content="756" />
-    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
