@@ -104,14 +104,16 @@ export const PROJECTS: ProjectItem[] = [
     title: 'DCL — Desktop Commander Tunnel',
     subtitle: 'Keychain-Isolated macOS Control App for Supervising Local MCP Tunnel Processes',
     year: '2026',
-    status: 'Local Prototype',
+    status: 'v1.0.0 · Open Source',
     summary:
       'A native SwiftUI macOS control app (DCL.app) that installs and verifies Desktop Commander, stores the runtime API key exclusively in macOS Keychain, generates an isolated tunnel-client profile, and supervises the local tunnel process.',
     highlights: [
       'Injects the runtime API key solely into the tunnel-client child process environment (env:CONTROL_PLANE_API_KEY) without writing secrets to YAML, preferences, CLI arguments, or logs.',
       'Isolates Desktop Commander inside a private 0700 runtime HOME (with 0600 tunnel profile and JSONL command history) enforcing non-empty directory allowlists, blocked commands, file line limits, MCP stdio verification (verify-mcp.mjs), and secret-redacted command history.',
     ],
-    links: [],
+    links: [
+      { label: 'Code', href: 'https://github.com/faridparsa/dcl' },
+    ],
   },
   {
     id: 'desktop-assistant',
