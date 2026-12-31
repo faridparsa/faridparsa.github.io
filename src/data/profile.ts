@@ -101,8 +101,8 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'dcl',
-    title: 'DCL — Desktop Commander Tunnel',
-    subtitle: 'Keychain-Isolated macOS Control App for Supervising Local MCP Tunnel Processes',
+    title: 'DCL — Desktop Commander Local',
+    subtitle: 'Keychain-Isolated macOS Tunnel Control App for Local MCP',
     year: '2026',
     status: 'v1.0.0 · Open Source',
     summary:
