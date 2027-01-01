@@ -3,33 +3,199 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Farid Parsa</title>
-    <meta
-      name="description"
-      content="Farid Parsa — systems researcher and builder in New Bedford, MA working on human-AI software engineering, AI agent governance, local-first software, and technology management."
-    />
+    <title>Farid Parsa — Systems Researcher &amp; Builder</title>
+    <meta name="description" content="Farid Parsa — systems researcher and builder in New Bedford, MA working on human-AI software engineering, AI agent governance, local-first software, and technology management." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://faridparsa.github.io/" />
     <meta property="og:title" content="Farid Parsa" />
-    <meta
-      property="og:description"
-      content="Systems researcher and builder in New Bedford, MA working on human-AI software engineering, AI agent governance, local-first software, and technology management."
-    />
+    <meta property="og:description" content="Farid Parsa — systems researcher and builder in New Bedford, MA working on human-AI software engineering, AI agent governance, local-first software, and technology management." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://faridparsa.github.io/" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Farid Parsa" />
+    <meta name="twitter:description" content="Farid Parsa — systems researcher and builder in New Bedford, MA working on human-AI software engineering, AI agent governance, local-first software, and technology management." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
     <script>
       (function () {
         try {
-          var stored = localStorage.getItem('theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (stored === 'dark' || (!stored && prefersDark)) {
-            document.documentElement.classList.add('dark');
-          }
+          var saved = localStorage.getItem('theme');
+          var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         } catch (e) {}
       })();
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Farid Parsa",
+        "jobTitle": "Systems Researcher & Builder",
+        "url": "https://faridparsa.github.io/",
+        "email": "mailto:farid.parsa@outlook.com",
+        "sameAs": [
+          "https://github.com/faridparsa"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "New Bedford",
+          "addressRegion": "MA",
+          "addressCountry": "US"
+        },
+        "knowsAbout": [
+          "Human-AI software engineering and developer tools",
+          "Capability-based security and governance for LLM agents",
+          "Local-first software architectures and compilers",
+          "Design science in information systems",
+          "Technology management and the economics of AI adoption"
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="site-brand" href="./">Farid Parsa</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="./" aria-current="page">About</a>
+          <a class="nav-link" href="./research.html">Research</a>
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="profile-hero" aria-label="Introduction">
+        <div class="photo-slot">
+          <img
+            id="headshot-img"
+            src="./headshot.jpg"
+            alt="Farid Parsa"
+            width="148"
+            height="176"
+            hidden
+          />
+          <div id="headshot-placeholder" class="photo-placeholder" aria-label="Portrait placeholder">
+            <span class="photo-monogram">FP</span>
+            <span class="photo-caption">Photo</span>
+          </div>
+        </div>
+
+        <div class="profile-intro">
+          <h1>Farid Parsa</h1>
+          <p class="profile-role">Systems Researcher &amp; Builder</p>
+          <p class="profile-location">New Bedford, Massachusetts</p>
+          <div class="profile-links">
+            <a href="mailto:farid.parsa@outlook.com">farid.parsa@outlook.com</a>
+            <span class="link-sep" aria-hidden="true">/</span>
+            <a href="https://github.com/faridparsa" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span class="link-sep" aria-hidden="true">/</span>
+            <a href="./research.html">Research &amp; Systems</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="about-heading">
+        <div class="section-header">
+          <h2 id="about-heading">About</h2>
+        </div>
+        <div class="bio-copy">
+          <p>I am a systems researcher and builder based in New Bedford, MA, working at the intersection of Computer Science, Information Systems, and Technology Management.</p>
+          <p>My work examines how people design, govern, and verify software built with autonomous AI agents. I focus on fail-closed execution boundaries for language-model tool use, human-in-the-loop control planes, and local-first authoring architectures.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="interests-heading">
+        <div class="section-header">
+          <h2 id="interests-heading">Research Interests</h2>
+        </div>
+        <ul class="clean-list">
+          <li>Human-AI software engineering and developer tools</li>
+          <li>Capability-based security and governance for LLM agents</li>
+          <li>Local-first software architectures and compilers</li>
+          <li>Design science in information systems</li>
+          <li>Technology management and the economics of AI adoption</li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="updates-heading">
+        <div class="section-header">
+          <h2 id="updates-heading">Recent Updates</h2>
+        </div>
+        <ul class="updates-list">
+          <li class="update-item">
+            <span class="update-date">Dec 2026</span>
+            <span class="update-body">Published the Sherman St preprint on fail-closed capability governance for desktop AI agents on Zenodo.<a class="update-doi" href="https://doi.org/10.5281/zenodo.25657473" target="_blank" rel="noopener noreferrer">[DOI]</a></span>
+          </li>
+          <li class="update-item">
+            <span class="update-date">Dec 2026</span>
+            <span class="update-body">Released Oak Studio v1.0 and accompanying compiler preprint on Zenodo.<a class="update-doi" href="https://doi.org/10.5281/zenodo.25047878" target="_blank" rel="noopener noreferrer">[DOI]</a></span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="selected-heading">
+        <div class="section-header">
+          <h2 id="selected-heading">Selected Preprints &amp; Systems</h2>
+          <a class="section-more" href="./research.html">View all (6) &rarr;</a>
+        </div>
+        <div class="project-list">
+        <article class="project-card" id="sherman-st">
+          <div class="project-meta">
+            <span class="project-year">2026</span>
+            <span class="status-pill">v1.4.1 · Preprint &amp; Open Source</span>
+          </div>
+          <h3 class="project-title">Sherman St</h3>
+          <p class="project-subtitle">A Linearizable, Descriptor-Pinned Local Authorization Control Plane for Desktop AI Agents</p>
+          <p class="project-summary">A native macOS (Swift 6) control plane with zero third-party runtime dependencies (262 Swift files, 159,758 LOC) connecting AI clients to a Mac, an off-screen Virtual Display, isolated macOS/ARM64 Linux VMs, and remote SSH hosts across 62 governed MCP tools.</p>
+          <div class="project-links">
+            <a class="action-link" href="https://doi.org/10.5281/zenodo.25657473" target="_blank" rel="noopener noreferrer">Preprint (DOI)</a>
+            <a class="action-link" href="https://github.com/faridparsa/shermanSt" target="_blank" rel="noopener noreferrer">Code</a>
+            <a class="action-link" href="https://faridparsa.github.io/shermanSt/" target="_blank" rel="noopener noreferrer">Project Page</a>
+          </div>
+        </article>
+        <article class="project-card" id="oak">
+          <div class="project-meta">
+            <span class="project-year">2026</span>
+            <span class="status-pill">v1.0 · Preprint &amp; Open Source</span>
+          </div>
+          <h3 class="project-title">Oak Studio &amp; The Oak Compiler</h3>
+          <p class="project-subtitle">Recursive Nested Canvas and Deterministic Multi-Viewport Compiler for Local-First Web Authoring</p>
+          <p class="project-summary">A zero-backend, local-first visual web authoring environment and three-stage static site compiler (reconciler.js -&gt; typed OakIR -&gt; @layer CSS and semantic HTML5) built in vanilla ES modules with IndexedDB persistence around one recursive primitive (Oak -&gt; Page -&gt; View -&gt; Acorn).</p>
+          <div class="project-links">
+            <a class="action-link" href="https://doi.org/10.5281/zenodo.25047878" target="_blank" rel="noopener noreferrer">Preprint (DOI)</a>
+            <a class="action-link" href="https://github.com/faridparsa/oak" target="_blank" rel="noopener noreferrer">Code</a>
+            <a class="action-link" href="https://faridparsa.github.io/oak/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          </div>
+        </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>&copy; 2027 Farid Parsa</span>
+        <div class="footer-links">
+          <a href="mailto:farid.parsa@outlook.com">Email</a>
+          <a href="https://github.com/faridparsa" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./script.js" defer></script>
   </body>
 </html>
