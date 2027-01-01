@@ -1,128 +1,225 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Farid Parsa — Systems Researcher &amp; Builder</title>
-    <meta name="description" content="Farid Parsa — systems researcher and builder in New Bedford, MA working on human-AI software engineering, AI agent governance, local-first software, and technology management." />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://faridparsa.github.io/" />
-    <meta property="og:title" content="Farid Parsa" />
-    <meta property="og:description" content="Farid Parsa — systems researcher and builder in New Bedford, MA working on human-AI software engineering, AI agent governance, local-first software, and technology management." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://faridparsa.github.io/" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Farid Parsa" />
-    <meta name="twitter:description" content="Farid Parsa — systems researcher and builder in New Bedford, MA working on human-AI software engineering, AI agent governance, local-first software, and technology management." />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="stylesheet" href="./styles.css" />
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('theme');
-          var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        } catch (e) {}
-      })();
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Farid Parsa",
-        "jobTitle": "Systems Researcher & Builder",
-        "url": "https://faridparsa.github.io/",
-        "email": "mailto:farid.parsa@outlook.com",
-        "sameAs": [
-          "https://github.com/faridparsa"
-        ],
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "New Bedford",
-          "addressRegion": "MA",
-          "addressCountry": "US"
-        },
-        "knowsAbout": [
-          "Human-AI software engineering and developer tools",
-          "Capability-based security and governance for LLM agents",
-          "Local-first software architectures and compilers",
-          "Design science in information systems",
-          "Technology management and the economics of AI adoption"
-        ]
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farid Parsa</title>
+  <meta name="description" content="Farid Parsa — systems researcher and builder in New Bedford, MA working on human-AI software engineering, AI agent governance, local-first software, and technology management." />
+  <link rel="canonical" href="https://faridparsa.github.io/" />
+  <meta property="og:title" content="Farid Parsa" />
+  <meta property="og:description" content="Farid Parsa — systems researcher and builder in New Bedford, MA working on human-AI software engineering, AI agent governance, local-first software, and technology management." />
+  <meta property="og:image" content="https://faridparsa.github.io/headshot.jpg" />
+  <link rel="icon" href="favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('oak-theme');
+      var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) {
+        document.documentElement.classList.add('oak-dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
       }
-    </script>
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="site-brand" href="./">Farid Parsa</a>
-        <nav class="site-nav" aria-label="Primary">
-          <a class="nav-link" href="./" aria-current="page">About</a>
-          <a class="nav-link" href="./research.html">Research</a>
-          <button
-            id="theme-toggle"
-            class="theme-toggle"
-            type="button"
-            aria-label="Toggle dark mode"
-            title="Toggle dark mode"
-          >
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-          </button>
-        </nav>
+    } catch (_) {}
+  })();
+</script>
+<style>
+  :root {
+    --fp-border: #e4e4e7;
+    --fp-muted: #52525b;
+    --fp-link: #1d4ed8;
+    --fp-btn-hover: #f4f4f5;
+  }
+  :root[data-theme='dark'], :root.oak-dark {
+    --oak-bg: #111113;
+    --oak-fg: #ececef;
+    --oak-surface: #18181b;
+    --oak-border: #27272a;
+    --fp-border: #27272a;
+    --fp-muted: #a1a1aa;
+    --fp-link: #93c5fd;
+    --fp-btn-hover: #27272a;
+  }
+  body {
+    background-color: var(--oak-bg, #ffffff);
+    color: var(--oak-fg, #18181b);
+    -webkit-font-smoothing: antialiased;
+  }
+  .oak-page {
+    background-color: var(--oak-bg, #ffffff);
+    min-block-size: 100dvh !important;
+    block-size: auto !important;
+    padding-bottom: 3rem;
+  }
+  .oak-page > [aria-label="Page Content"] {
+    position: relative !important;
+    inset: auto !important;
+    inline-size: min(780px, calc(100% - 2rem)) !important;
+    margin: 2.5rem auto 0 !important;
+    block-size: auto !important;
+    min-block-size: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    gap: 1.75rem !important;
+  }
+  .oak-page > [aria-label="Page Content"] > * {
+    flex: 0 0 auto !important;
+    inline-size: 100% !important;
+    block-size: auto !important;
+    min-block-size: 0 !important;
+    flex-wrap: nowrap !important;
+  }
+  .oak-page [aria-label="Page Content"] header > *,
+  .oak-page [aria-label="Page Content"] section > *,
+  .oak-page [aria-label="Page Content"] footer > * {
+    flex: 0 0 auto !important;
+    block-size: auto !important;
+    min-block-size: 0 !important;
+    margin: 0;
+  }
+  /* Portrait + Intro top row */
+  .oak-page [aria-label="Profile Header"] {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 1.5rem !important;
+    inline-size: 100% !important;
+    block-size: auto !important;
+  }
+  .oak-page [aria-label="Profile Header"] > img.oak-img {
+    inline-size: 148px !important;
+    block-size: 148px !important;
+    flex: 0 0 148px !important;
+    object-fit: cover !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--fp-border) !important;
+  }
+  .oak-page [aria-label="Profile Identity"] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.4rem !important;
+    flex: 1 1 auto !important;
+    min-inline-size: 0 !important;
+    block-size: auto !important;
+  }
+  @media (max-width: 600px) {
+    .oak-page [aria-label="Profile Header"] {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 1rem !important;
+    }
+    .oak-page [aria-label="Profile Header"] > img.oak-img {
+      inline-size: 124px !important;
+      block-size: 124px !important;
+      flex: 0 0 124px !important;
+    }
+  }
+  .oak-page hr.oak-divider {
+    border: 0;
+    border-top: 1px solid var(--fp-border);
+    background: transparent !important;
+    block-size: 1px !important;
+    margin: 0.25rem 0;
+  }
+  .oak-page ul {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .oak-page a {
+    color: var(--fp-link);
+    text-underline-offset: 3px;
+  }
+  .oak-page .oak-nav {
+    border-bottom: 1px solid var(--fp-border);
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding-inline: max(1.5rem, calc((100% - 780px) / 2)) !important;
+  }
+  .oak-page .oak-nav-brand {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .oak-page .oak-nav-link {
+    font-weight: 500;
+  }
+  .oak-page .oak-nav-link.is-active {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  /* Icon-only dark/light mode toggle button */
+  .oak-page .oak-theme-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    inline-size: 34px !important;
+    block-size: 34px !important;
+    padding: 0 !important;
+    border: 1px solid var(--fp-border) !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    color: var(--oak-fg, #18181b) !important;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .oak-page .oak-theme-toggle:hover {
+    background: var(--fp-btn-hover) !important;
+  }
+  .oak-page .oak-theme-toggle svg {
+    width: 17px;
+    height: 17px;
+    display: block;
+  }
+  .oak-page .oak-theme-toggle .oak-icon-sun { display: none; }
+  .oak-page .oak-theme-toggle .oak-icon-moon { display: block; }
+  :root.oak-dark .oak-page .oak-theme-toggle .oak-icon-sun,
+  :root[data-theme='dark'] .oak-page .oak-theme-toggle .oak-icon-sun { display: block; }
+  :root.oak-dark .oak-page .oak-theme-toggle .oak-icon-moon,
+  :root[data-theme='dark'] .oak-page .oak-theme-toggle .oak-icon-moon { display: none; }
+</style>
+</head>
+<body>
+  <main class="oak-page page-page_home">
+    <nav class="top-navbar oak-nav-1 oak-nav oak-nav--horizontal oak-nav--sticky oak-nav--mobile-drawer oak-nav-bp-640" data-oak-collapse-at="640" aria-label="Primary Navigation">
+      <div class="oak-nav-start">
+        <div class="oak-nav-brand">Farid Parsa</div>
       </div>
-    </header>
-
-    <main class="container">
-      <section class="profile-hero" aria-label="Introduction">
-        <div class="photo-slot">
-          <img
-            id="headshot-img"
-            src="./headshot.jpg"
-            alt="Farid Parsa"
-            width="156"
-            height="156"
-          />
-          <div id="headshot-placeholder" class="photo-placeholder" aria-label="Portrait placeholder" hidden>
-            <span class="photo-monogram">FP</span>
-            <span class="photo-caption">Photo</span>
+      <dialog class="oak-nav-drawer" id="nav-drawer-acorn_1798837123367_3_87" aria-label="Primary Navigation">
+        <div class="oak-nav-drawer-head">
+          <button type="button" class="oak-nav-drawer-close" aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="oak-nav-list">
+          <li><a class="oak-nav-link is-active" href="index.html" aria-current="page">About</a></li>
+          <li><a class="oak-nav-link" href="research.html">Research &amp; Systems</a></li>
+        </ul>
+      </dialog>
+      <div class="oak-nav-end">
+        <button type="button" class="oak-nav-theme oak-theme-toggle" data-oak-theme-toggle="true" aria-label="Toggle dark mode">&#9790; Dark Mode</button>
+        <button type="button" class="oak-nav-toggle" aria-expanded="false" aria-controls="nav-drawer-acorn_1798837123367_3_87" aria-label="Toggle navigation menu">&#9776;</button>
+      </div>
+    </nav>
+    <div class="el-page-content oak-box-1" aria-label="Page Content">
+      <section class="intro-bio oak-box-2" aria-label="Intro &amp; Bio">
+        <div class="profile-header oak-box-2" aria-label="Profile Header">
+          <img class="portrait-photo oak-image-1 oak-img" src="headshot.jpg" alt="Farid Parsa" />
+          <div class="profile-identity oak-box-2" aria-label="Profile Identity">
+            <h1 class="name-heading oak-heading-2">Farid Parsa</h1>
+            <p class="role-location oak-text-1">Systems Researcher &amp; Builder · New Bedford, Massachusetts</p>
+            <p class="contact-profiles oak-text-2"><a href="mailto:farid.parsa@outlook.com" style="color:inherit;text-decoration:underline;">farid.parsa@outlook.com</a>   ·   <a href="https://github.com/faridparsa" style="color:inherit;text-decoration:underline;">GitHub</a></p>
           </div>
         </div>
-
-        <div class="profile-intro">
-          <h1>Farid Parsa</h1>
-          <p class="profile-role">Systems Researcher &amp; Builder</p>
-          <p class="profile-location">New Bedford, Massachusetts</p>
-          <div class="profile-links">
-            <a href="mailto:farid.parsa@outlook.com">farid.parsa@outlook.com</a>
-            <span class="link-sep" aria-hidden="true">/</span>
-            <a href="https://github.com/faridparsa" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <span class="link-sep" aria-hidden="true">/</span>
-            <a href="./research.html">Research &amp; Systems</a>
-          </div>
-        </div>
+        <p class="bio-paragraph-1 oak-text-3">I am a systems researcher and builder based in New Bedford, MA, working at the intersection of Computer Science, Information Systems, and Technology Management.</p>
+        <p class="bio-paragraph-2 oak-text-3">My work examines how people design, govern, and verify software built with autonomous AI agents. I focus on fail-closed execution boundaries for language-model tool use, human-in-the-loop control planes, and local-first authoring architectures.</p>
       </section>
-
-      <section class="section" aria-labelledby="about-heading">
-        <div class="section-header">
-          <h2 id="about-heading">About</h2>
-        </div>
-        <div class="bio-copy">
-          <p>I am a systems researcher and builder based in New Bedford, MA, working at the intersection of Computer Science, Information Systems, and Technology Management.</p>
-          <p>My work examines how people design, govern, and verify software built with autonomous AI agents. I focus on fail-closed execution boundaries for language-model tool use, human-in-the-loop control planes, and local-first authoring architectures.</p>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="interests-heading">
-        <div class="section-header">
-          <h2 id="interests-heading">Research Interests</h2>
-        </div>
-        <ul class="clean-list">
+      <hr class="section-divider oak-line-1 oak-divider" />
+      <section class="research-interests oak-box-2" aria-label="Research Interests">
+        <h2 class="research-interests-heading oak-heading-3">Research interests</h2>
+        <ul class="research-interests-list oak-list-1">
           <li>Human-AI software engineering and developer tools</li>
           <li>Capability-based security and governance for LLM agents</li>
           <li>Local-first software architectures and compilers</li>
@@ -130,71 +227,40 @@
           <li>Technology management and the economics of AI adoption</li>
         </ul>
       </section>
-
-      <section class="section" aria-labelledby="updates-heading">
-        <div class="section-header">
-          <h2 id="updates-heading">Recent Updates</h2>
-        </div>
-        <ul class="updates-list">
-          <li class="update-item">
-            <span class="update-date">Dec 2026</span>
-            <span class="update-body">Published the Sherman St preprint on fail-closed capability governance for desktop AI agents on Zenodo.<a class="update-doi" href="https://doi.org/10.5281/zenodo.25657473" target="_blank" rel="noopener noreferrer">[DOI]</a></span>
-          </li>
-          <li class="update-item">
-            <span class="update-date">Dec 2026</span>
-            <span class="update-body">Released Oak Studio v1.0 and accompanying compiler preprint on Zenodo.<a class="update-doi" href="https://doi.org/10.5281/zenodo.25047878" target="_blank" rel="noopener noreferrer">[DOI]</a></span>
-          </li>
-        </ul>
+      <hr class="section-divider-2 oak-line-1 oak-divider" />
+      <section class="recent-updates oak-box-2" aria-label="Recent Updates">
+        <h2 class="recent-updates-heading oak-heading-3">Recent updates</h2>
+        <p class="update-1 oak-text-4"><strong>Dec 2026</strong> — Published the Sherman St preprint on fail-closed capability governance for desktop AI agents on Zenodo. <a href="https://doi.org/10.5281/zenodo.25657473" style="color:inherit;text-decoration:underline;">DOI</a></p>
+        <p class="update-2 oak-text-4"><strong>Dec 2026</strong> — Released Oak Studio v1.0 and accompanying compiler preprint on Zenodo. <a href="https://doi.org/10.5281/zenodo.25047878" style="color:inherit;text-decoration:underline;">DOI</a></p>
       </section>
-
-      <section class="section" aria-labelledby="selected-heading">
-        <div class="section-header">
-          <h2 id="selected-heading">Selected Preprints &amp; Systems</h2>
-          <a class="section-more" href="./research.html">View all (6) &rarr;</a>
-        </div>
-        <div class="project-list">
-        <article class="project-card" id="sherman-st">
-          <div class="project-meta">
-            <span class="project-year">2026</span>
-            <span class="status-pill">v1.4.1 · Preprint &amp; Open Source</span>
-          </div>
-          <h3 class="project-title">Sherman St</h3>
-          <p class="project-subtitle">A Linearizable, Descriptor-Pinned Local Authorization Control Plane for Desktop AI Agents</p>
-          <p class="project-summary">A native macOS (Swift 6) control plane with zero third-party runtime dependencies (262 Swift files, 159,758 LOC) connecting AI clients to a Mac, an off-screen Virtual Display, isolated macOS/ARM64 Linux VMs, and remote SSH hosts across 62 governed MCP tools.</p>
-          <div class="project-links">
-            <a class="action-link" href="https://doi.org/10.5281/zenodo.25657473" target="_blank" rel="noopener noreferrer">Preprint (DOI)</a>
-            <a class="action-link" href="https://github.com/faridparsa/shermanSt" target="_blank" rel="noopener noreferrer">Code</a>
-            <a class="action-link" href="https://faridparsa.github.io/shermanSt/" target="_blank" rel="noopener noreferrer">Project Page</a>
-          </div>
-        </article>
-        <article class="project-card" id="oak">
-          <div class="project-meta">
-            <span class="project-year">2026</span>
-            <span class="status-pill">v1.0 · Preprint &amp; Open Source</span>
-          </div>
-          <h3 class="project-title">Oak Studio &amp; The Oak Compiler</h3>
-          <p class="project-subtitle">Recursive Nested Canvas and Deterministic Multi-Viewport Compiler for Local-First Web Authoring</p>
-          <p class="project-summary">A zero-backend, local-first visual web authoring environment and three-stage static site compiler (reconciler.js -&gt; typed OakIR -&gt; @layer CSS and semantic HTML5) built in vanilla ES modules with IndexedDB persistence around one recursive primitive (Oak -&gt; Page -&gt; View -&gt; Acorn).</p>
-          <div class="project-links">
-            <a class="action-link" href="https://doi.org/10.5281/zenodo.25047878" target="_blank" rel="noopener noreferrer">Preprint (DOI)</a>
-            <a class="action-link" href="https://github.com/faridparsa/oak" target="_blank" rel="noopener noreferrer">Code</a>
-            <a class="action-link" href="https://faridparsa.github.io/oak/" target="_blank" rel="noopener noreferrer">Live Demo</a>
-          </div>
-        </article>
-        </div>
+      <hr class="section-divider-3 oak-line-1 oak-divider" />
+      <section class="selected-preprints-systems oak-box-2" aria-label="Selected Preprints &amp; Systems">
+        <h2 class="selected-work-heading oak-heading-3">Selected preprints &amp; systems</h2>
+        <h3 class="sherman-st-title oak-heading-4">Sherman St (2026)</h3>
+        <p class="sherman-st-summary oak-text-5">A native macOS (Swift 6) control plane with zero third-party runtime dependencies (262 Swift files, 159,758 LOC) connecting AI clients to a Mac, an off-screen Virtual Display, isolated macOS/ARM64 Linux VMs, and remote SSH hosts across 62 governed MCP tools.</p>
+        <p class="sherman-st-links oak-text-6"><a href="https://doi.org/10.5281/zenodo.25657473" style="color:inherit;text-decoration:underline;">Preprint (DOI)</a>   ·   <a href="https://github.com/faridparsa/shermanSt" style="color:inherit;text-decoration:underline;">Code</a>   ·   <a href="https://faridparsa.github.io/shermanSt/" style="color:inherit;text-decoration:underline;">Project Page</a></p>
+        <h3 class="el-oak-studio-the-oak-compiler-title oak-heading-4">Oak Studio &amp; The Oak Compiler (2026)</h3>
+        <p class="el-oak-studio-the-oak-compiler-summary oak-text-5">A zero-backend, local-first visual web authoring environment and three-stage static site compiler (reconciler.js -&gt; typed OakIR -&gt; @layer CSS and semantic HTML5) built in vanilla ES modules with IndexedDB persistence around one recursive primitive (Oak -&gt; Page -&gt; View -&gt; Acorn).</p>
+        <p class="el-oak-studio-the-oak-compiler-links oak-text-6"><a href="https://doi.org/10.5281/zenodo.25047878" style="color:inherit;text-decoration:underline;">Preprint (DOI)</a>   ·   <a href="https://github.com/faridparsa/oak" style="color:inherit;text-decoration:underline;">Code</a>   ·   <a href="https://faridparsa.github.io/oak/" style="color:inherit;text-decoration:underline;">Live Demo</a></p>
+        <a class="view-all-research-link oak-link-2 oak-link" href="research.html">View all research &amp; systems →</a>
       </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <span>&copy; 2027 Farid Parsa</span>
-        <div class="footer-links">
-          <a href="mailto:farid.parsa@outlook.com">Email</a>
-          <a href="https://github.com/faridparsa" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
-    </footer>
-
-    <script src="./script.js" defer></script>
-  </body>
+      <hr class="section-divider-4 oak-line-1 oak-divider" />
+      <footer class="site-footer oak-box-2" aria-label="Site Footer">
+        <p class="footer-text oak-text-7">Farid Parsa · New Bedford, Massachusetts  —  Built with <a href="https://faridparsa.github.io/oak/" style="color:inherit;text-decoration:underline;">Oak Studio</a> · Updated January 2027</p>
+      </footer>
+    </div>
+    <div class="oak-target-backdrop" id="oak-target-backdrop"></div>
+  </main>
+  <script defer src="oak.js"></script>
+<script>
+  (function () {
+    var moonSvg = '<svg class="oak-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    var sunSvg = '<svg class="oak-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    document.querySelectorAll('[data-oak-theme-toggle]').forEach(function (btn) {
+      btn.innerHTML = moonSvg + sunSvg;
+      btn.setAttribute('title', 'Toggle dark mode');
+    });
+  })();
+</script>
+</body>
 </html>

@@ -1,173 +1,297 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Research &amp; Systems — Farid Parsa</title>
-    <meta name="description" content="Research preprints, open-source systems, and engineering prototypes by Farid Parsa across AI agent authorization, local-first compilers, and developer tools." />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://faridparsa.github.io/research.html" />
-    <meta property="og:title" content="Research &amp; Systems — Farid Parsa" />
-    <meta property="og:description" content="Research preprints, open-source systems, and engineering prototypes by Farid Parsa across AI agent authorization, local-first compilers, and developer tools." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://faridparsa.github.io/research.html" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Research &amp; Systems — Farid Parsa" />
-    <meta name="twitter:description" content="Research preprints, open-source systems, and engineering prototypes by Farid Parsa across AI agent authorization, local-first compilers, and developer tools." />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="stylesheet" href="./styles.css" />
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('theme');
-          var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        } catch (e) {}
-      })();
-    </script>
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="site-brand" href="./">Farid Parsa</a>
-        <nav class="site-nav" aria-label="Primary">
-          <a class="nav-link" href="./">About</a>
-          <a class="nav-link" href="./research.html" aria-current="page">Research</a>
-          <button
-            id="theme-toggle"
-            class="theme-toggle"
-            type="button"
-            aria-label="Toggle dark mode"
-            title="Toggle dark mode"
-          >
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-          </button>
-        </nav>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research &amp; Systems — Farid Parsa</title>
+  <meta name="description" content="Open-source prototypes, preprints, and software systems built to study AI agent governance, local-first authoring, and human-AI engineering workflows." />
+  <link rel="canonical" href="https://faridparsa.github.io/research.html" />
+  <meta property="og:title" content="Research &amp; Systems — Farid Parsa" />
+  <meta property="og:description" content="Open-source prototypes, preprints, and software systems built to study AI agent governance, local-first authoring, and human-AI engineering workflows." />
+  <meta property="og:image" content="https://faridparsa.github.io/headshot.jpg" />
+  <link rel="icon" href="favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Research & Systems — Farid Parsa","description":"Open-source prototypes, preprints, and software systems built to study AI agent governance, local-first authoring, and human-AI engineering workflows.","url":"https://faridparsa.github.io/research.html"}</script>
+  <link rel="stylesheet" href="styles.css" />
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('oak-theme');
+      var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) {
+        document.documentElement.classList.add('oak-dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (_) {}
+  })();
+</script>
+<style>
+  :root {
+    --fp-border: #e4e4e7;
+    --fp-muted: #52525b;
+    --fp-link: #1d4ed8;
+    --fp-btn-hover: #f4f4f5;
+  }
+  :root[data-theme='dark'], :root.oak-dark {
+    --oak-bg: #111113;
+    --oak-fg: #ececef;
+    --oak-surface: #18181b;
+    --oak-border: #27272a;
+    --fp-border: #27272a;
+    --fp-muted: #a1a1aa;
+    --fp-link: #93c5fd;
+    --fp-btn-hover: #27272a;
+  }
+  body {
+    background-color: var(--oak-bg, #ffffff);
+    color: var(--oak-fg, #18181b);
+    -webkit-font-smoothing: antialiased;
+  }
+  .oak-page {
+    background-color: var(--oak-bg, #ffffff);
+    min-block-size: 100dvh !important;
+    block-size: auto !important;
+    padding-bottom: 3rem;
+  }
+  .oak-page > [aria-label="Page Content"] {
+    position: relative !important;
+    inset: auto !important;
+    inline-size: min(780px, calc(100% - 2rem)) !important;
+    margin: 2.5rem auto 0 !important;
+    block-size: auto !important;
+    min-block-size: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    gap: 1.75rem !important;
+  }
+  .oak-page > [aria-label="Page Content"] > * {
+    flex: 0 0 auto !important;
+    inline-size: 100% !important;
+    block-size: auto !important;
+    min-block-size: 0 !important;
+    flex-wrap: nowrap !important;
+  }
+  .oak-page [aria-label="Page Content"] header > *,
+  .oak-page [aria-label="Page Content"] section > *,
+  .oak-page [aria-label="Page Content"] footer > * {
+    flex: 0 0 auto !important;
+    block-size: auto !important;
+    min-block-size: 0 !important;
+    margin: 0;
+  }
+  /* Portrait + Intro top row */
+  .oak-page [aria-label="Profile Header"] {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 1.5rem !important;
+    inline-size: 100% !important;
+    block-size: auto !important;
+  }
+  .oak-page [aria-label="Profile Header"] > img.oak-img {
+    inline-size: 148px !important;
+    block-size: 148px !important;
+    flex: 0 0 148px !important;
+    object-fit: cover !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--fp-border) !important;
+  }
+  .oak-page [aria-label="Profile Identity"] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.4rem !important;
+    flex: 1 1 auto !important;
+    min-inline-size: 0 !important;
+    block-size: auto !important;
+  }
+  @media (max-width: 600px) {
+    .oak-page [aria-label="Profile Header"] {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 1rem !important;
+    }
+    .oak-page [aria-label="Profile Header"] > img.oak-img {
+      inline-size: 124px !important;
+      block-size: 124px !important;
+      flex: 0 0 124px !important;
+    }
+  }
+  .oak-page hr.oak-divider {
+    border: 0;
+    border-top: 1px solid var(--fp-border);
+    background: transparent !important;
+    block-size: 1px !important;
+    margin: 0.25rem 0;
+  }
+  .oak-page ul {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .oak-page a {
+    color: var(--fp-link);
+    text-underline-offset: 3px;
+  }
+  .oak-page .oak-nav {
+    border-bottom: 1px solid var(--fp-border);
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding-inline: max(1.5rem, calc((100% - 780px) / 2)) !important;
+  }
+  .oak-page .oak-nav-brand {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .oak-page .oak-nav-link {
+    font-weight: 500;
+  }
+  .oak-page .oak-nav-link.is-active {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  /* Icon-only dark/light mode toggle button */
+  .oak-page .oak-theme-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    inline-size: 34px !important;
+    block-size: 34px !important;
+    padding: 0 !important;
+    border: 1px solid var(--fp-border) !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    color: var(--oak-fg, #18181b) !important;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .oak-page .oak-theme-toggle:hover {
+    background: var(--fp-btn-hover) !important;
+  }
+  .oak-page .oak-theme-toggle svg {
+    width: 17px;
+    height: 17px;
+    display: block;
+  }
+  .oak-page .oak-theme-toggle .oak-icon-sun { display: none; }
+  .oak-page .oak-theme-toggle .oak-icon-moon { display: block; }
+  :root.oak-dark .oak-page .oak-theme-toggle .oak-icon-sun,
+  :root[data-theme='dark'] .oak-page .oak-theme-toggle .oak-icon-sun { display: block; }
+  :root.oak-dark .oak-page .oak-theme-toggle .oak-icon-moon,
+  :root[data-theme='dark'] .oak-page .oak-theme-toggle .oak-icon-moon { display: none; }
+</style>
+</head>
+<body>
+  <main class="oak-page page-page_1798837123367_1_736">
+    <nav class="top-navbar-2 oak-nav-1 oak-nav oak-nav--horizontal oak-nav--sticky oak-nav--mobile-drawer oak-nav-bp-640" data-oak-collapse-at="640" aria-label="Primary Navigation">
+      <div class="oak-nav-start">
+        <div class="oak-nav-brand">Farid Parsa</div>
       </div>
-    </header>
-
-    <main class="container">
-      <section class="page-intro">
-        <h1>Research &amp; Systems</h1>
-        <p>Preprints, open-source tools, and ongoing systems work.</p>
-      </section>
-
-      <section class="project-list" aria-label="Projects and Preprints">
-        <article class="project-card" id="sherman-st">
-          <div class="project-meta">
-            <span class="project-year">2026</span>
-            <span class="status-pill">v1.4.1 · Preprint &amp; Open Source</span>
-          </div>
-          <h3 class="project-title">Sherman St</h3>
-          <p class="project-subtitle">A Linearizable, Descriptor-Pinned Local Authorization Control Plane for Desktop AI Agents</p>
-          <p class="project-summary">A native macOS (Swift 6) control plane with zero third-party runtime dependencies (262 Swift files, 159,758 LOC) connecting AI clients to a Mac, an off-screen Virtual Display, isolated macOS/ARM64 Linux VMs, and remote SSH hosts across 62 governed MCP tools.</p>
-          <ul class="project-highlights">
-            <li>Converges all three MCP transports on a single linearizable CanonicalCommitAuthority and per-(Connection x Target) firewall (ScopedProfileStore), with openat/O_NOFOLLOW path pinning, SHA-256 edit verification, one-use approval ledgers, and permanent deletion disabled in v1.x.</li>
-            <li>Measured Apple Silicon p50 latency: 0.0593 ms for CanonicalCommitAuthority, 0.2197 ms for local MCP file.read, and 16.4823 ms for CGWindowList anti-self-approval hit-testing.</li>
-            <li>Verified by 2,464 automated invariants in the v1.0 baseline (57 suites) plus 34 core invariant suites, 180 Agent VM/PiP invariants, 108 local MCP end-to-end checks, 31 GUI policy checks, and 21 Linux guest agent self-tests in v1.4.1.</li>
-          </ul>
-          <div class="project-links">
-            <a class="action-link" href="https://doi.org/10.5281/zenodo.25657473" target="_blank" rel="noopener noreferrer">Preprint (DOI)</a>
-            <a class="action-link" href="https://github.com/faridparsa/shermanSt" target="_blank" rel="noopener noreferrer">Code</a>
-            <a class="action-link" href="https://faridparsa.github.io/shermanSt/" target="_blank" rel="noopener noreferrer">Project Page</a>
-          </div>
-        </article>
-        <article class="project-card" id="oak">
-          <div class="project-meta">
-            <span class="project-year">2026</span>
-            <span class="status-pill">v1.0 · Preprint &amp; Open Source</span>
-          </div>
-          <h3 class="project-title">Oak Studio &amp; The Oak Compiler</h3>
-          <p class="project-subtitle">Recursive Nested Canvas and Deterministic Multi-Viewport Compiler for Local-First Web Authoring</p>
-          <p class="project-summary">A zero-backend, local-first visual web authoring environment and three-stage static site compiler (reconciler.js -&gt; typed OakIR -&gt; @layer CSS and semantic HTML5) built in vanilla ES modules with IndexedDB persistence around one recursive primitive (Oak -&gt; Page -&gt; View -&gt; Acorn).</p>
-          <ul class="project-highlights">
-            <li>A shared compiler pipeline drives both the in-studio preview iframe and static .zip export, hoisting --oak-* design tokens and deduplicating shared .oak-* classes across four responsive viewports.</li>
-            <li>Evaluated across 5 projects in Chrome CDP and Lighthouse: 82/82 unit and integration tests passing, 162/162 real-browser E2E parity checks (390-1920 px), and 100% clamped freeform parity (50/50 within 1 px).</li>
-            <li>Reduced HTML size by 51.11%-74.88% across four multi-page sites while achieving Lighthouse scores of 100 Performance and 96 Best Practices.</li>
-          </ul>
-          <div class="project-links">
-            <a class="action-link" href="https://doi.org/10.5281/zenodo.25047878" target="_blank" rel="noopener noreferrer">Preprint (DOI)</a>
-            <a class="action-link" href="https://github.com/faridparsa/oak" target="_blank" rel="noopener noreferrer">Code</a>
-            <a class="action-link" href="https://faridparsa.github.io/oak/" target="_blank" rel="noopener noreferrer">Live Demo</a>
-          </div>
-        </article>
-        <article class="project-card" id="dcl">
-          <div class="project-meta">
-            <span class="project-year">2026</span>
-            <span class="status-pill">v1.0.0 · Open Source</span>
-          </div>
-          <h3 class="project-title">DCL (Desktop Commander Local)</h3>
-          <p class="project-subtitle">Keychain-Isolated macOS Tunnel Control App for Local MCP</p>
-          <p class="project-summary">A native SwiftUI macOS control app (DCL.app) that installs and verifies Desktop Commander, stores the runtime API key exclusively in macOS Keychain, generates an isolated tunnel-client profile, and supervises the local tunnel process.</p>
-          <ul class="project-highlights">
-            <li>Injects the runtime API key solely into the tunnel-client child process environment (env:CONTROL_PLANE_API_KEY) without writing secrets to YAML, preferences, CLI arguments, or logs.</li>
-            <li>Isolates Desktop Commander inside a private 0700 runtime HOME (with 0600 tunnel profile and JSONL command history) enforcing non-empty directory allowlists, blocked commands, file line limits, MCP stdio verification (verify-mcp.mjs), and secret-redacted command history.</li>
-          </ul>
-          <div class="project-links">
-            <a class="action-link" href="https://github.com/faridparsa/dcl" target="_blank" rel="noopener noreferrer">Code</a>
-          </div>
-        </article>
-        <article class="project-card" id="desktop-assistant">
-          <div class="project-meta">
-            <span class="project-year">2026</span>
-            <span class="status-pill">Local Prototype</span>
-          </div>
-          <h3 class="project-title">Desktop Assistant</h3>
-          <p class="project-subtitle">On-Device Screen-Aware Writing Assistant Using ScreenCaptureKit, Vision OCR, and Apple Foundation Models</p>
-          <p class="project-summary">A 100% local Apple Silicon macOS assistant that monitors a user-selected screen region, extracts changed text via Vision OCR, classifies it on-device with Apple Foundation Models (@Generable structured output), and shows concise answers in a non-activating floating NSPanel without stealing keyboard focus.</p>
-          <ul class="project-highlights">
-            <li>Scopes ScreenCaptureKit (SCStreamConfiguration.sourceRect) to the selected region at 1-2 FPS with downscaled frame diffing and typing debounce so unchanged text is never re-sent to the model.</li>
-            <li>Isolates untrusted OCR text strictly inside the user prompt behind a swappable TextAnalyzer protocol (AppleFMAnalyzer in v1, designed to support MLX or Ollama) with a callback hook for SQLite FTS5 search.</li>
-          </ul>
-        </article>
-        <article class="project-card" id="bud">
-          <div class="project-meta">
-            <span class="project-year">2026</span>
-            <span class="status-pill">In Development</span>
-          </div>
-          <h3 class="project-title">Bud</h3>
-          <p class="project-subtitle">Persistent Digital Worker with Isolated Compute, Long-Term Memory, and Human Oversight</p>
-          <p class="project-summary">A persistent, model-agnostic digital worker designed to operate its own dedicated computer environment (Linux VM with browser, filesystem, and desktop applications), retain episodic, procedural, and operational memory across sessions, and coordinate additional AI agents while keeping the human as owner and supervisor.</p>
-          <ul class="project-highlights">
-            <li>Decouples the assistant identity, operational memory, and an immutable Owner-Only Execution Archive (SQLite) from any single AI model or chat provider so continuity survives restarts and model upgrades.</li>
-            <li>Explores employer-centric multi-worker orchestration inside Podman sandboxes with explicit approval boundaries, rollback safeguards, and a spatial control workspace (OpenPlan3D).</li>
-          </ul>
-        </article>
-        <article class="project-card" id="remote-commander">
-          <div class="project-meta">
-            <span class="project-year">2026</span>
-            <span class="status-pill">Open Source</span>
-          </div>
-          <h3 class="project-title">RemoteCommander</h3>
-          <p class="project-subtitle">Human-in-the-Loop Governance Bridge for Browser-Hosted LLM Agents</p>
-          <p class="project-summary">A native macOS (Swift 6 / SwiftUI) desktop bridge enabling browser-hosted LLMs to invoke local shell workflows over OpenAPI 3.1 and MCP/SSE via ephemeral Cloudflare Quick Tunnels.</p>
-          <ul class="project-highlights">
-            <li>Enforces Bearer-token authentication and a 3-tier risk-classification gate (Safe / Moderate / High Risk) with synchronous human approval prompts.</li>
-            <li>Streams real-time stdout/stderr and writes a millisecond-level execution audit log.</li>
-          </ul>
-          <div class="project-links">
-            <a class="action-link" href="https://github.com/faridparsa/Mac-ChatGPT-RemoteCommander" target="_blank" rel="noopener noreferrer">Code</a>
-          </div>
-        </article>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <span>&copy; 2027 Farid Parsa</span>
-        <div class="footer-links">
-          <a href="mailto:farid.parsa@outlook.com">Email</a>
-          <a href="https://github.com/faridparsa" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <dialog class="oak-nav-drawer" id="nav-drawer-acorn_1798837123370_136_945" aria-label="Primary Navigation">
+        <div class="oak-nav-drawer-head">
+          <button type="button" class="oak-nav-drawer-close" aria-label="Close menu">&times;</button>
         </div>
+        <ul class="oak-nav-list">
+          <li><a class="oak-nav-link" href="index.html">About</a></li>
+          <li><a class="oak-nav-link is-active" href="research.html" aria-current="page">Research &amp; Systems</a></li>
+        </ul>
+      </dialog>
+      <div class="oak-nav-end">
+        <button type="button" class="oak-nav-theme oak-theme-toggle" data-oak-theme-toggle="true" aria-label="Toggle dark mode">&#9790; Dark Mode</button>
+        <button type="button" class="oak-nav-toggle" aria-expanded="false" aria-controls="nav-drawer-acorn_1798837123370_136_945" aria-label="Toggle navigation menu">&#9776;</button>
       </div>
-    </footer>
-
-    <script src="./script.js" defer></script>
-  </body>
+    </nav>
+    <div class="el-page-content-2 oak-box-1" aria-label="Page Content">
+      <section class="research-page-header oak-box-2" aria-label="Research Page Header">
+        <h1 class="research-heading oak-heading-5">Research &amp; Systems</h1>
+        <p class="research-intro oak-text-5">Open-source prototypes, preprints, and software systems built to study AI agent governance, local-first authoring, and human-AI engineering workflows.</p>
+      </section>
+      <hr class="section-divider-5 oak-line-1 oak-divider" />
+      <section class="sherman-st-entry oak-box-2" aria-label="Sherman St Entry">
+        <h2 class="sherman-st-heading oak-heading-6">Sherman St</h2>
+        <p class="sherman-st-subtitle oak-text-8">A Linearizable, Descriptor-Pinned Local Authorization Control Plane for Desktop AI Agents  ·  2026 · v1.4.1 · Preprint &amp; Open Source</p>
+        <p class="sherman-st-summary-2 oak-text-9">A native macOS (Swift 6) control plane with zero third-party runtime dependencies (262 Swift files, 159,758 LOC) connecting AI clients to a Mac, an off-screen Virtual Display, isolated macOS/ARM64 Linux VMs, and remote SSH hosts across 62 governed MCP tools.</p>
+        <ul class="sherman-st-highlights oak-list-2">
+          <li>Converges all three MCP transports on a single linearizable CanonicalCommitAuthority and per-(Connection x Target) firewall (ScopedProfileStore), with openat/O_NOFOLLOW path pinning, SHA-256 edit verification, one-use approval ledgers, and permanent deletion disabled in v1.x.</li>
+          <li>Measured Apple Silicon p50 latency: 0.0593 ms for CanonicalCommitAuthority, 0.2197 ms for local MCP file.read, and 16.4823 ms for CGWindowList anti-self-approval hit-testing.</li>
+          <li>Verified by 2,464 automated invariants in the v1.0 baseline (57 suites) plus 34 core invariant suites, 180 Agent VM/PiP invariants, 108 local MCP end-to-end checks, 31 GUI policy checks, and 21 Linux guest agent self-tests in v1.4.1.</li>
+        </ul>
+        <p class="sherman-st-links-2 oak-text-6"><a href="https://doi.org/10.5281/zenodo.25657473" style="color:inherit;text-decoration:underline;">Preprint (DOI)</a>   ·   <a href="https://github.com/faridparsa/shermanSt" style="color:inherit;text-decoration:underline;">Code</a>   ·   <a href="https://faridparsa.github.io/shermanSt/" style="color:inherit;text-decoration:underline;">Project Page</a></p>
+      </section>
+      <hr class="section-divider-6 oak-line-1 oak-divider" />
+      <section class="el-oak-studio-the-oak-compiler-entry oak-box-2" aria-label="Oak Studio &amp; The Oak Compiler Entry">
+        <h2 class="el-oak-studio-the-oak-compiler-heading oak-heading-6">Oak Studio &amp; The Oak Compiler</h2>
+        <p class="el-oak-studio-the-oak-compiler-subtitle oak-text-8">Recursive Nested Canvas and Deterministic Multi-Viewport Compiler for Local-First Web Authoring  ·  2026 · v1.0 · Preprint &amp; Open Source</p>
+        <p class="el-oak-studio-the-oak-compiler-summary-2 oak-text-9">A zero-backend, local-first visual web authoring environment and three-stage static site compiler (reconciler.js -&gt; typed OakIR -&gt; @layer CSS and semantic HTML5) built in vanilla ES modules with IndexedDB persistence around one recursive primitive (Oak -&gt; Page -&gt; View -&gt; Acorn).</p>
+        <ul class="el-oak-studio-the-oak-compiler-highlights oak-list-2">
+          <li>A shared compiler pipeline drives both the in-studio preview iframe and static .zip export, hoisting --oak-* design tokens and deduplicating shared .oak-* classes across four responsive viewports.</li>
+          <li>Evaluated across 5 projects in Chrome CDP and Lighthouse: 82/82 unit and integration tests passing, 162/162 real-browser E2E parity checks (390-1920 px), and 100% clamped freeform parity (50/50 within 1 px).</li>
+          <li>Reduced HTML size by 51.11%-74.88% across four multi-page sites while achieving Lighthouse scores of 100 Performance and 96 Best Practices.</li>
+        </ul>
+        <p class="el-oak-studio-the-oak-compiler-links-2 oak-text-6"><a href="https://doi.org/10.5281/zenodo.25047878" style="color:inherit;text-decoration:underline;">Preprint (DOI)</a>   ·   <a href="https://github.com/faridparsa/oak" style="color:inherit;text-decoration:underline;">Code</a>   ·   <a href="https://faridparsa.github.io/oak/" style="color:inherit;text-decoration:underline;">Live Demo</a></p>
+      </section>
+      <hr class="section-divider-7 oak-line-1 oak-divider" />
+      <section class="dcl-desktop-commander-local-entry oak-box-2" aria-label="DCL (Desktop Commander Local) Entry">
+        <h2 class="dcl-desktop-commander-local-heading oak-heading-6">DCL (Desktop Commander Local)</h2>
+        <p class="dcl-desktop-commander-local-subtitle oak-text-8">Keychain-Isolated macOS Tunnel Control App for Local MCP  ·  2026 · v1.0.0 · Open Source</p>
+        <p class="dcl-desktop-commander-local-summary oak-text-9">A native SwiftUI macOS control app (DCL.app) that installs and verifies Desktop Commander, stores the runtime API key exclusively in macOS Keychain, generates an isolated tunnel-client profile, and supervises the local tunnel process.</p>
+        <ul class="dcl-desktop-commander-local-highlights oak-list-2">
+          <li>Injects the runtime API key solely into the tunnel-client child process environment (env:CONTROL_PLANE_API_KEY) without writing secrets to YAML, preferences, CLI arguments, or logs.</li>
+          <li>Isolates Desktop Commander inside a private 0700 runtime HOME (with 0600 tunnel profile and JSONL command history) enforcing non-empty directory allowlists, blocked commands, file line limits, MCP stdio verification (verify-mcp.mjs), and secret-redacted command history.</li>
+        </ul>
+        <p class="dcl-desktop-commander-local-links oak-text-6"><a href="https://github.com/faridparsa/dcl" style="color:inherit;text-decoration:underline;">Code</a></p>
+      </section>
+      <hr class="section-divider-8 oak-line-1 oak-divider" />
+      <section class="desktop-assistant-entry oak-box-2" aria-label="Desktop Assistant Entry">
+        <h2 class="desktop-assistant-heading oak-heading-6">Desktop Assistant</h2>
+        <p class="desktop-assistant-subtitle oak-text-8">On-Device Screen-Aware Writing Assistant Using ScreenCaptureKit, Vision OCR, and Apple Foundation Models  ·  2026 · Local Prototype</p>
+        <p class="desktop-assistant-summary oak-text-9">A 100% local Apple Silicon macOS assistant that monitors a user-selected screen region, extracts changed text via Vision OCR, classifies it on-device with Apple Foundation Models (@Generable structured output), and shows concise answers in a non-activating floating NSPanel without stealing keyboard focus.</p>
+        <ul class="desktop-assistant-highlights oak-list-2">
+          <li>Scopes ScreenCaptureKit (SCStreamConfiguration.sourceRect) to the selected region at 1-2 FPS with downscaled frame diffing and typing debounce so unchanged text is never re-sent to the model.</li>
+          <li>Isolates untrusted OCR text strictly inside the user prompt behind a swappable TextAnalyzer protocol (AppleFMAnalyzer in v1, designed to support MLX or Ollama) with a callback hook for SQLite FTS5 search.</li>
+        </ul>
+      </section>
+      <hr class="section-divider-9 oak-line-1 oak-divider" />
+      <section class="bud-entry oak-box-2" aria-label="Bud Entry">
+        <h2 class="bud-heading oak-heading-6">Bud</h2>
+        <p class="bud-subtitle oak-text-8">Persistent Digital Worker with Isolated Compute, Long-Term Memory, and Human Oversight  ·  2026 · In Development</p>
+        <p class="bud-summary oak-text-9">A persistent, model-agnostic digital worker designed to operate its own dedicated computer environment (Linux VM with browser, filesystem, and desktop applications), retain episodic, procedural, and operational memory across sessions, and coordinate additional AI agents while keeping the human as owner and supervisor.</p>
+        <ul class="bud-highlights oak-list-2">
+          <li>Decouples the assistant identity, operational memory, and an immutable Owner-Only Execution Archive (SQLite) from any single AI model or chat provider so continuity survives restarts and model upgrades.</li>
+          <li>Explores employer-centric multi-worker orchestration inside Podman sandboxes with explicit approval boundaries, rollback safeguards, and a spatial control workspace (OpenPlan3D).</li>
+        </ul>
+      </section>
+      <hr class="section-divider-10 oak-line-1 oak-divider" />
+      <section class="remotecommander-entry oak-box-2" aria-label="RemoteCommander Entry">
+        <h2 class="remotecommander-heading oak-heading-6">RemoteCommander</h2>
+        <p class="remotecommander-subtitle oak-text-8">Human-in-the-Loop Governance Bridge for Browser-Hosted LLM Agents  ·  2026 · Open Source</p>
+        <p class="remotecommander-summary oak-text-9">A native macOS (Swift 6 / SwiftUI) desktop bridge enabling browser-hosted LLMs to invoke local shell workflows over OpenAPI 3.1 and MCP/SSE via ephemeral Cloudflare Quick Tunnels.</p>
+        <ul class="remotecommander-highlights oak-list-2">
+          <li>Enforces Bearer-token authentication and a 3-tier risk-classification gate (Safe / Moderate / High Risk) with synchronous human approval prompts.</li>
+          <li>Streams real-time stdout/stderr and writes a millisecond-level execution audit log.</li>
+        </ul>
+        <p class="remotecommander-links oak-text-6"><a href="https://github.com/faridparsa/Mac-ChatGPT-RemoteCommander" style="color:inherit;text-decoration:underline;">Code</a></p>
+      </section>
+      <hr class="section-divider-11 oak-line-1 oak-divider" />
+      <footer class="site-footer-2 oak-box-2" aria-label="Site Footer">
+        <p class="footer-text-2 oak-text-7">Farid Parsa · New Bedford, Massachusetts  —  Built with <a href="https://faridparsa.github.io/oak/" style="color:inherit;text-decoration:underline;">Oak Studio</a> · Updated January 2027</p>
+      </footer>
+    </div>
+    <div class="oak-target-backdrop" id="oak-target-backdrop"></div>
+  </main>
+  <script defer src="oak.js"></script>
+<script>
+  (function () {
+    var moonSvg = '<svg class="oak-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    var sunSvg = '<svg class="oak-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    document.querySelectorAll('[data-oak-theme-toggle]').forEach(function (btn) {
+      btn.innerHTML = moonSvg + sunSvg;
+      btn.setAttribute('title', 'Toggle dark mode');
+    });
+  })();
+</script>
+</body>
 </html>
