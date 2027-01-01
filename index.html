@@ -646,7 +646,7 @@
       <div class="oak-nav-start">
         <div class="oak-nav-brand">Farid Parsa</div>
       </div>
-      <dialog class="oak-nav-drawer" id="nav-drawer-acorn_1798839214764_3_904" aria-label="Primary Navigation">
+      <dialog class="oak-nav-drawer" id="nav-drawer-acorn_1798840398831_3_152" aria-label="Primary Navigation">
         <div class="oak-nav-drawer-head">
           <button type="button" class="oak-nav-drawer-close" aria-label="Close menu">&times;</button>
         </div>
@@ -657,13 +657,13 @@
       </dialog>
       <div class="oak-nav-end">
         <button type="button" class="oak-nav-theme oak-theme-toggle" data-oak-theme-toggle="true" aria-label="Toggle dark mode">&#9790; Dark Mode</button>
-        <button type="button" class="oak-nav-toggle" aria-expanded="false" aria-controls="nav-drawer-acorn_1798839214764_3_904" aria-label="Toggle navigation menu">&#9776;</button>
+        <button type="button" class="oak-nav-toggle" aria-expanded="false" aria-controls="nav-drawer-acorn_1798840398831_3_152" aria-label="Toggle navigation menu">&#9776;</button>
       </div>
     </nav>
     <div class="el-page-content oak-box-1" aria-label="Page Content">
       <section class="intro-bio oak-box-2" aria-label="Intro &amp; Bio">
         <div class="profile-header oak-box-2" aria-label="Profile Header">
-          <img class="portrait-photo oak-image-1 oak-img" src="headshot.jpg" alt="Farid Parsa" />
+          <img class="portrait-photo oak-image-1 oak-img" src="https://faridparsa.github.io/headshot.jpg" alt="Farid Parsa" />
           <div class="profile-identity oak-box-2" aria-label="Profile Identity">
             <h1 class="name-heading oak-heading-2">Farid Parsa</h1>
             <p class="role-location oak-text-1">Systems Researcher &amp; Builder · New Bedford, Massachusetts</p>
@@ -699,7 +699,7 @@
         <a class="view-all-research-link oak-link-2 oak-link" href="research.html">View all research &amp; systems →</a>
       </section>
       <footer class="site-footer oak-box-2" aria-label="Site Footer">
-        <p class="footer-text oak-text-5">Farid Parsa · New Bedford, Massachusetts · Built with <a href="https://faridparsa.github.io/oak/" style="color:inherit;text-decoration:underline;">Oak Studio</a> · Updated January 2027</p>
+        <p class="footer-text oak-text-5">Farid Parsa · New Bedford, Massachusetts · Designed by <a href="https://faridparsa.github.io/oak/" style="color:inherit;text-decoration:underline;">Oak Studio</a> · <a href="./faridparsa.github.io.oak" style="color:inherit;text-decoration:underline;">try this website in Oak</a> · Updated January 2027</p>
       </footer>
     </div>
     <div class="oak-target-backdrop" id="oak-target-backdrop"></div>
@@ -712,6 +712,9 @@
     document.querySelectorAll('[data-oak-theme-toggle]').forEach(function (btn) {
       btn.innerHTML = moonSvg + sunSvg;
       btn.setAttribute('title', 'Toggle dark mode');
+    });
+    document.querySelectorAll('a[href$=".oak"]').forEach(function (a) {
+      a.setAttribute('download', 'faridparsa.github.io.oak');
     });
   })();
 </script>
