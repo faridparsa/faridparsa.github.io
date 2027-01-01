@@ -195,16 +195,16 @@ main {
 /* Profile Hero (About Page) */
 .profile-hero {
   display: grid;
-  grid-template-columns: 148px 1fr;
+  grid-template-columns: 156px 1fr;
   gap: 2rem;
-  align-items: start;
+  align-items: center;
   margin-bottom: 2.75rem;
 }
 
 .photo-slot {
   position: relative;
-  width: 148px;
-  height: 176px;
+  width: 156px;
+  height: 156px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background-color: var(--bg-subtle);
@@ -556,8 +556,8 @@ main {
   }
 
   .photo-slot {
-    width: 124px;
-    height: 148px;
+    width: 132px;
+    height: 132px;
   }
 
   .profile-intro h1 {
