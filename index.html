@@ -482,66 +482,71 @@
     color: var(--fp-navy);
   }
 
-  /* Component consistency: Action Link Pills (Light Navy soft tint, zero underlines) */
+  /* Component consistency: Academic [ link ] style (no box, smaller font, Light Navy highlight) */
   .oak-page [aria-label="Contact & Profiles"],
   .oak-page [aria-label$=" Links"] {
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
-    gap: var(--sp-1) !important;
+    gap: 14px !important;
     margin-top: 4px !important;
   }
 
+  .oak-page [aria-label="Page Content"] a,
   .oak-page [aria-label="Contact & Profiles"] a,
   .oak-page [aria-label$=" Links"] a,
+  .oak-page [aria-label="Recent Updates"] a,
+  .oak-page > [aria-label="Page Content"] > footer a,
   .oak-page a.oak-link {
     display: inline-flex !important;
     align-items: center !important;
-    gap: 6px !important;
-    padding: 6px 12px !important;
-    border-radius: var(--fp-radius-sm) !important;
-    border: 1px solid var(--fp-navy-border) !important;
-    background-color: var(--fp-navy-soft) !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
     color: var(--fp-navy) !important;
-    font-size: var(--text-sm) !important;
+    font-size: 0.8125rem !important;
     font-weight: 550 !important;
-    line-height: 1.25 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.01em !important;
+    white-space: nowrap !important;
   }
 
+  .oak-page [aria-label="Page Content"] a::before {
+    content: "[ ";
+    white-space: pre;
+    opacity: 0.65;
+    transition: opacity 160ms var(--fp-ease);
+  }
+
+  .oak-page [aria-label="Page Content"] a::after {
+    content: " ]";
+    white-space: pre;
+    opacity: 0.65;
+    transition: opacity 160ms var(--fp-ease);
+  }
+
+  .oak-page [aria-label="Page Content"] a:hover,
   .oak-page [aria-label="Contact & Profiles"] a:hover,
   .oak-page [aria-label$=" Links"] a:hover,
+  .oak-page [aria-label="Recent Updates"] a:hover,
+  .oak-page > [aria-label="Page Content"] > footer a:hover,
   .oak-page a.oak-link:hover {
-    background-color: var(--fp-navy) !important;
-    border-color: var(--fp-navy) !important;
-    color: #ffffff !important;
-    transform: translateY(-1px);
-    box-shadow: var(--fp-shadow-sm);
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: var(--fp-navy-hover) !important;
+    transform: none !important;
   }
 
-  :root.oak-dark .oak-page [aria-label="Contact & Profiles"] a:hover,
-  :root[data-theme='dark'] .oak-page [aria-label="Contact & Profiles"] a:hover,
-  :root.oak-dark .oak-page [aria-label$=" Links"] a:hover,
-  :root[data-theme='dark'] .oak-page [aria-label$=" Links"] a:hover,
-  :root.oak-dark .oak-page a.oak-link:hover,
-  :root[data-theme='dark'] .oak-page a.oak-link:hover {
-    color: #0c1017 !important;
+  .oak-page [aria-label="Page Content"] a:hover::before,
+  .oak-page [aria-label="Page Content"] a:hover::after {
+    opacity: 1;
   }
 
-  /* Inline DOI links in Recent Updates */
   .oak-page [aria-label="Recent Updates"] a {
-    display: inline-flex !important;
-    align-items: center !important;
-    padding: 2px 8px !important;
-    margin-left: 4px !important;
-    border-radius: 6px !important;
-    background-color: var(--fp-navy-soft) !important;
-    color: var(--fp-navy) !important;
-    font-size: var(--text-xs) !important;
-    font-weight: 600 !important;
-  }
-
-  .oak-page [aria-label="Recent Updates"] a:hover {
-    background-color: var(--fp-navy-soft-hover) !important;
+    margin-left: 6px !important;
   }
 
   .oak-page [aria-label="Recent Updates"] strong {
@@ -563,8 +568,7 @@
   }
 
   .oak-page > [aria-label="Page Content"] > footer a {
-    font-weight: 500 !important;
-    color: var(--fp-navy) !important;
+    font-size: var(--text-xs) !important;
   }
 
   /* ========================================================================
@@ -642,7 +646,7 @@
       <div class="oak-nav-start">
         <div class="oak-nav-brand">Farid Parsa</div>
       </div>
-      <dialog class="oak-nav-drawer" id="nav-drawer-acorn_1798838174043_3_755" aria-label="Primary Navigation">
+      <dialog class="oak-nav-drawer" id="nav-drawer-acorn_1798838819551_3_986" aria-label="Primary Navigation">
         <div class="oak-nav-drawer-head">
           <button type="button" class="oak-nav-drawer-close" aria-label="Close menu">&times;</button>
         </div>
@@ -653,7 +657,7 @@
       </dialog>
       <div class="oak-nav-end">
         <button type="button" class="oak-nav-theme oak-theme-toggle" data-oak-theme-toggle="true" aria-label="Toggle dark mode">&#9790; Dark Mode</button>
-        <button type="button" class="oak-nav-toggle" aria-expanded="false" aria-controls="nav-drawer-acorn_1798838174043_3_755" aria-label="Toggle navigation menu">&#9776;</button>
+        <button type="button" class="oak-nav-toggle" aria-expanded="false" aria-controls="nav-drawer-acorn_1798838819551_3_986" aria-label="Toggle navigation menu">&#9776;</button>
       </div>
     </nav>
     <div class="el-page-content oak-box-1" aria-label="Page Content">
