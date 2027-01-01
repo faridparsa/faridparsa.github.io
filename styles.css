@@ -10,7 +10,7 @@
 }
 
 @layer tokens {
-  :root { --oak-bg: #ffffff; --oak-fg: #18181b; --oak-border: #e2e8f0; --oak-primary: #2563eb; --oak-secondary: #52525b; --oak-surface: #f8fafc; --oak-text: #18181b; --oak-accent: #2563eb; --oak-accent-soft: #eff6ff; --oak-radius: 8px; --oak-font-heading: 'Inter', sans-serif; --oak-font-body: 'Inter', sans-serif; --oak-palette-1: #e4e4e7; --oak-palette-2: #475569; --oak-palette-3: #334155; --oak-palette-4: #ffffff; --oak-palette-5: #e2e8f0; --oak-palette-6: #27272a; --oak-palette-7: #f4f4f5; --oak-palette-8: #64748b; --oak-radius-1: 999px; }
+  :root { --oak-bg: #ffffff; --oak-fg: #111827; --oak-border: #e2e8f0; --oak-primary: #34568b; --oak-secondary: #475569; --oak-surface: #f7f9fc; --oak-text: #111827; --oak-accent: #34568b; --oak-accent-soft: #eff6ff; --oak-radius: 12px; --oak-font-heading: 'Inter', sans-serif; --oak-font-body: 'Inter', sans-serif; --oak-palette-1: #334155; --oak-palette-2: #18181b; --oak-palette-3: #ffffff; --oak-palette-4: #e2e8f0; --oak-palette-5: #27272a; --oak-palette-6: #f4f4f5; --oak-palette-7: #64748b; --oak-radius-1: 999px; }
   :root[data-theme='dark'], :root.oak-dark { --oak-bg: #0f172a; --oak-fg: #f8fafc; --oak-text: #f8fafc; --oak-surface: #1e293b; --oak-border: #334155; --oak-accent-soft: #1e293b; }
   :root { scroll-padding-top: 5rem; }
   html { scroll-behavior: smooth; }
@@ -20,12 +20,14 @@
   html { min-block-size: 100%; }
   body { font-family: var(--oak-font-body), -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; color: var(--oak-text); background: var(--oak-bg); min-block-size: 100%; transition: background 0.2s, color 0.2s; }
   h1, h2, h3, h4, h5, h6 { font-family: var(--oak-font-heading), inherit; }
-  .page-page_home { min-block-size: max(100dvh, 95.813rem); block-size: auto; padding: 0rem; overflow-x: clip; font-family: Inter; color: var(--oak-fg); }
+  body:has(> .page-page_home) { background-color: #f7f9fc; }
+  .page-page_home { min-block-size: max(100dvh, 105.875rem); block-size: auto; padding: 0rem; overflow-x: clip; background-color: #f7f9fc; font-family: Inter; color: var(--oak-fg); }
   .page-page_home h1, .page-page_home h2 { color: var(--oak-fg); }
-  .page-page_home a.oak-link { color: #1d4ed8; }
-  .page-page_1798837123367_1_736 { min-block-size: max(100dvh, 180.75rem); block-size: auto; padding: 0rem; overflow-x: clip; font-family: Inter; color: var(--oak-fg); }
-  .page-page_1798837123367_1_736 h1, .page-page_1798837123367_1_736 h2 { color: var(--oak-fg); }
-  .page-page_1798837123367_1_736 a.oak-link { color: #1d4ed8; }
+  .page-page_home a.oak-link { color: #34568b; }
+  body:has(> .page-page_1798838174043_1_129) { background-color: #f7f9fc; }
+  .page-page_1798838174043_1_129 { min-block-size: max(100dvh, 185.875rem); block-size: auto; padding: 0rem; overflow-x: clip; background-color: #f7f9fc; font-family: Inter; color: var(--oak-fg); }
+  .page-page_1798838174043_1_129 h1, .page-page_1798838174043_1_129 h2 { color: var(--oak-fg); }
+  .page-page_1798838174043_1_129 a.oak-link { color: #34568b; }
   .oak-site-nav { display: flex; gap: 0.75rem; padding: 0.625rem 1.25rem; background: var(--oak-surface); border-bottom: 1px solid var(--oak-border); }
   .oak-site-nav a { color: inherit; text-decoration: none; font-size: 0.8125rem; font-weight: 500; }
   .oak-site-nav a.active { color: #2563eb; font-weight: 700; }
@@ -155,85 +157,74 @@
     [data-oak-reveal] { opacity: 1; transform: none; animation: oak-sd-reveal 0.5s ease both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
   }
   .top-navbar { position: sticky; inset-block-start: 0rem; inline-size: 100%; min-block-size: 3.5rem; z-index: 40; container-type: inline-size; }
-  .el-page-content { position: absolute; inset-inline-start: 9.38%; inset-block-start: 5.5rem; inline-size: 81.25%; min-block-size: 87.313rem; z-index: 2; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0rem; gap: 1.75rem; align-items: stretch; justify-content: flex-start; }
-  .intro-bio { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 20.813rem; z-index: 1; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0.25rem; gap: 1rem; align-items: stretch; justify-content: flex-start; }
-  .profile-header { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 9.5rem; z-index: 1; container-type: inline-size; display: flex; flex-direction: row; flex-wrap: nowrap; padding: 0rem; gap: 1.5rem; align-items: center; justify-content: flex-start; }
-  .portrait-photo { position: relative; inline-size: min(100%, 148px); block-size: 9.25rem; z-index: 1; }
-  .profile-identity { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 7.313rem; z-index: 2; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0rem; gap: 0.5rem; align-items: stretch; justify-content: flex-start; }
-  .name-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 2.688rem; z-index: 1; }
+  .el-page-content { position: absolute; inset-inline-start: 2.08%; inset-block-start: 5.5rem; inline-size: 95.83%; min-block-size: 97.375rem; z-index: 2; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0rem; gap: 1.5rem; align-items: stretch; justify-content: flex-start; }
+  .intro-bio { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 25.563rem; z-index: 1; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 2rem; gap: 1.5rem; align-items: stretch; justify-content: flex-start; }
+  .profile-header { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 9.75rem; z-index: 1; container-type: inline-size; display: flex; flex-direction: row; flex-wrap: nowrap; padding: 0rem; gap: 1.5rem; align-items: center; justify-content: flex-start; }
+  .portrait-photo { position: relative; inline-size: min(100%, 152px); block-size: 9.5rem; z-index: 1; }
+  .profile-identity { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 7.75rem; z-index: 2; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0rem; gap: 0.5rem; align-items: stretch; justify-content: flex-start; }
+  .name-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 3.188rem; z-index: 1; }
   .role-location { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.688rem; z-index: 2; }
-  .contact-profiles { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.688rem; z-index: 3; }
+  .contact-profiles { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.625rem; z-index: 3; }
   .bio-paragraph-1 { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 3.5rem; z-index: 2; }
   .bio-paragraph-2 { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 5.063rem; z-index: 3; }
-  .section-divider { position: relative; inline-size: 100%; flex: 1 1 0%; z-index: 2; }
-  .research-interests { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 13.313rem; z-index: 3; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0.25rem; gap: 0.75rem; align-items: stretch; justify-content: flex-start; }
-  .research-interests-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.938rem; z-index: 1; }
-  .research-interests-list { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 9.875rem; z-index: 2; }
-  .section-divider-2 { position: relative; inline-size: 100%; flex: 1 1 0%; z-index: 4; }
-  .recent-updates { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 9.125rem; z-index: 5; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0.25rem; gap: 0.625rem; align-items: stretch; justify-content: flex-start; }
-  .recent-updates-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.938rem; z-index: 1; }
-  .update-1 { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 3.313rem; z-index: 2; }
-  .update-2 { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.875rem; z-index: 3; }
-  .section-divider-3 { position: relative; inline-size: 100%; flex: 1 1 0%; z-index: 6; }
-  .selected-preprints-systems { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 26.938rem; z-index: 7; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0.25rem; gap: 0.875rem; align-items: stretch; justify-content: flex-start; }
-  .selected-work-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.938rem; z-index: 1; }
-  .sherman-st-title { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.688rem; z-index: 2; }
-  .sherman-st-summary { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 4.875rem; z-index: 3; }
+  .research-interests { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 16.813rem; z-index: 2; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 2rem; gap: 1rem; align-items: stretch; justify-content: flex-start; }
+  .research-interests-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 2rem; z-index: 1; }
+  .research-interests-list { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 9.563rem; z-index: 2; }
+  .recent-updates { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 13.25rem; z-index: 3; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 2rem; gap: 1rem; align-items: stretch; justify-content: flex-start; }
+  .recent-updates-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 2rem; z-index: 1; }
+  .update-1 { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 3.188rem; z-index: 2; }
+  .update-2 { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.813rem; z-index: 3; }
+  .selected-preprints-systems { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 32.625rem; z-index: 4; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 2rem; gap: 1rem; align-items: stretch; justify-content: flex-start; }
+  .selected-work-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 2rem; z-index: 1; }
+  .sherman-st-title { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.875rem; z-index: 2; }
+  .sherman-st-summary { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 5.063rem; z-index: 3; }
   .sherman-st-links { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.625rem; z-index: 4; }
-  .el-oak-studio-the-oak-compiler-title { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.688rem; z-index: 5; }
-  .el-oak-studio-the-oak-compiler-summary { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 4.875rem; z-index: 6; }
+  .el-oak-studio-the-oak-compiler-title { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.875rem; z-index: 5; }
+  .el-oak-studio-the-oak-compiler-summary { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 5.063rem; z-index: 6; }
   .el-oak-studio-the-oak-compiler-links { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.625rem; z-index: 7; }
-  .view-all-research-link { position: relative; inline-size: min(100%, 772px); min-block-size: 1.75rem; z-index: 8; }
-  .section-divider-4 { position: relative; inline-size: 100%; flex: 1 1 0%; z-index: 8; }
-  .site-footer { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 2.375rem; z-index: 9; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0.25rem; gap: 0.25rem; align-items: stretch; justify-content: flex-start; }
+  .view-all-research-link { position: relative; inline-size: min(100%, 856px); min-block-size: 2.25rem; z-index: 8; }
+  .site-footer { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 2.875rem; z-index: 5; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0.5rem; gap: 0.5rem; align-items: stretch; justify-content: flex-start; }
   .footer-text { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.625rem; z-index: 1; }
   .top-navbar-2 { position: sticky; inset-block-start: 0rem; inline-size: 100%; min-block-size: 3.5rem; z-index: 40; container-type: inline-size; }
-  .el-page-content-2 { position: absolute; inset-inline-start: 9.38%; inset-block-start: 5.5rem; inline-size: 81.25%; min-block-size: 172.25rem; z-index: 2; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0rem; gap: 1.75rem; align-items: stretch; justify-content: flex-start; }
-  .research-page-header { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 7.25rem; z-index: 1; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0.25rem; gap: 0.625rem; align-items: stretch; justify-content: flex-start; }
-  .research-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 2.5rem; z-index: 1; }
+  .el-page-content-2 { position: absolute; inset-inline-start: 2.08%; inset-block-start: 5.5rem; inline-size: 95.83%; min-block-size: 177.375rem; z-index: 2; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0rem; gap: 1.5rem; align-items: stretch; justify-content: flex-start; }
+  .research-page-header { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 8.313rem; z-index: 1; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0.5rem; gap: 0.5rem; align-items: stretch; justify-content: flex-start; }
+  .research-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 3.188rem; z-index: 1; }
   .research-intro { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 3.375rem; z-index: 2; }
-  .section-divider-5 { position: relative; inline-size: 100%; flex: 1 1 0%; z-index: 2; }
-  .sherman-st-entry { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 27.563rem; z-index: 3; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0.25rem; gap: 0.625rem; align-items: stretch; justify-content: flex-start; }
-  .sherman-st-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.875rem; z-index: 1; }
+  .sherman-st-entry { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 31.875rem; z-index: 2; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 2rem; gap: 0.75rem; align-items: stretch; justify-content: flex-start; }
+  .sherman-st-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 2rem; z-index: 1; }
   .sherman-st-subtitle { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 3rem; z-index: 2; }
-  .sherman-st-summary-2 { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 4.875rem; z-index: 3; }
+  .sherman-st-summary-2 { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 5.063rem; z-index: 3; }
   .sherman-st-highlights { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 12.938rem; z-index: 4; }
   .sherman-st-links-2 { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.625rem; z-index: 5; }
-  .section-divider-6 { position: relative; inline-size: 100%; flex: 1 1 0%; z-index: 4; }
-  .el-oak-studio-the-oak-compiler-entry { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 26.125rem; z-index: 5; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0.25rem; gap: 0.625rem; align-items: stretch; justify-content: flex-start; }
-  .el-oak-studio-the-oak-compiler-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.875rem; z-index: 1; }
+  .el-oak-studio-the-oak-compiler-entry { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 29rem; z-index: 3; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 2rem; gap: 0.75rem; align-items: stretch; justify-content: flex-start; }
+  .el-oak-studio-the-oak-compiler-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 2rem; z-index: 1; }
   .el-oak-studio-the-oak-compiler-subtitle { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 3rem; z-index: 2; }
-  .el-oak-studio-the-oak-compiler-summary-2 { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 4.875rem; z-index: 3; }
-  .el-oak-studio-the-oak-compiler-highlights { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 11.5rem; z-index: 4; }
+  .el-oak-studio-the-oak-compiler-summary-2 { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 5.063rem; z-index: 3; }
+  .el-oak-studio-the-oak-compiler-highlights { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 10.063rem; z-index: 4; }
   .el-oak-studio-the-oak-compiler-links-2 { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.625rem; z-index: 5; }
-  .section-divider-7 { position: relative; inline-size: 100%; flex: 1 1 0%; z-index: 6; }
-  .dcl-desktop-commander-local-entry { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 21.625rem; z-index: 7; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0.25rem; gap: 0.625rem; align-items: stretch; justify-content: flex-start; }
-  .dcl-desktop-commander-local-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.875rem; z-index: 1; }
+  .dcl-desktop-commander-local-entry { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 25.938rem; z-index: 4; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 2rem; gap: 0.75rem; align-items: stretch; justify-content: flex-start; }
+  .dcl-desktop-commander-local-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 2rem; z-index: 1; }
   .dcl-desktop-commander-local-subtitle { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.688rem; z-index: 2; }
-  .dcl-desktop-commander-local-summary { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 4.875rem; z-index: 3; }
+  .dcl-desktop-commander-local-summary { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 5.063rem; z-index: 3; }
   .dcl-desktop-commander-local-highlights { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 8.313rem; z-index: 4; }
   .dcl-desktop-commander-local-links { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.625rem; z-index: 5; }
-  .section-divider-8 { position: relative; inline-size: 100%; flex: 1 1 0%; z-index: 8; }
-  .desktop-assistant-entry { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 22.188rem; z-index: 9; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0.25rem; gap: 0.625rem; align-items: stretch; justify-content: flex-start; }
-  .desktop-assistant-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.875rem; z-index: 1; }
+  .desktop-assistant-entry { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 23.438rem; z-index: 5; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 2rem; gap: 0.75rem; align-items: stretch; justify-content: flex-start; }
+  .desktop-assistant-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 2rem; z-index: 1; }
   .desktop-assistant-subtitle { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 3rem; z-index: 2; }
-  .desktop-assistant-summary { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 6.375rem; z-index: 3; }
-  .desktop-assistant-highlights { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 8.313rem; z-index: 4; }
-  .section-divider-9 { position: relative; inline-size: 100%; flex: 1 1 0%; z-index: 10; }
-  .bud-entry { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 22.188rem; z-index: 11; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0.25rem; gap: 0.625rem; align-items: stretch; justify-content: flex-start; }
-  .bud-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.875rem; z-index: 1; }
-  .bud-subtitle { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 3rem; z-index: 2; }
-  .bud-summary { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 6.375rem; z-index: 3; }
-  .bud-highlights { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 8.313rem; z-index: 4; }
-  .section-divider-10 { position: relative; inline-size: 100%; flex: 1 1 0%; z-index: 12; }
-  .remotecommander-entry { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 17.313rem; z-index: 13; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0.25rem; gap: 0.625rem; align-items: stretch; justify-content: flex-start; }
-  .remotecommander-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.875rem; z-index: 1; }
+  .desktop-assistant-summary { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 5.063rem; z-index: 3; }
+  .desktop-assistant-highlights { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 6.875rem; z-index: 4; }
+  .bud-entry { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 23.625rem; z-index: 6; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 2rem; gap: 0.75rem; align-items: stretch; justify-content: flex-start; }
+  .bud-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 2rem; z-index: 1; }
+  .bud-subtitle { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.688rem; z-index: 2; }
+  .bud-summary { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 6.563rem; z-index: 3; }
+  .bud-highlights { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 6.875rem; z-index: 4; }
+  .remotecommander-entry { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 21.563rem; z-index: 7; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 2rem; gap: 0.75rem; align-items: stretch; justify-content: flex-start; }
+  .remotecommander-heading { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 2rem; z-index: 1; }
   .remotecommander-subtitle { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.688rem; z-index: 2; }
-  .remotecommander-summary { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 3.375rem; z-index: 3; }
+  .remotecommander-summary { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 3.5rem; z-index: 3; }
   .remotecommander-highlights { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 5.5rem; z-index: 4; }
   .remotecommander-links { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.625rem; z-index: 5; }
-  .section-divider-11 { position: relative; inline-size: 100%; flex: 1 1 0%; z-index: 14; }
-  .site-footer-2 { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 2.375rem; z-index: 15; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0.25rem; gap: 0.25rem; align-items: stretch; justify-content: flex-start; }
+  .site-footer-2 { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 2.875rem; z-index: 8; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; padding: 0.5rem; gap: 0.5rem; align-items: stretch; justify-content: flex-start; }
   .footer-text-2 { position: relative; inline-size: 100%; flex: 1 1 0%; min-block-size: 1.625rem; z-index: 1; }
 }
 
@@ -243,25 +234,19 @@
   .oak-link-1 { font-size: 0.875rem; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; color: var(--oak-fg); }
   .oak-themetoggle-1 { background: #27272a; color: #f4f4f5; border-radius: 62.438rem; font-size: 0.75rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 0.375rem; }
   .oak-box-1 { background-color: transparent; }
-  .oak-image-1 { object-fit: cover; object-position: 50% 50%; border-radius: 0.625rem; filter: brightness(100%) contrast(100%) saturate(100%); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18); }
-  .oak-heading-2 { line-height: 1.3; font-size: 1.75rem; font-weight: 700; color: var(--oak-fg); }
-  .oak-text-1 { line-height: 1.4; font-size: 0.938rem; font-weight: 400; color: var(--oak-text); }
-  .oak-text-2 { line-height: 1.5; font-size: 0.875rem; font-weight: 400; color: var(--oak-fg); }
-  .oak-text-3 { line-height: 1.65; font-size: 0.938rem; font-weight: 400; color: var(--oak-fg); }
-  .oak-line-1 { block-size: 2px; border: none; background: #e4e4e7; }
-  .oak-heading-3 { line-height: 1.3; font-size: 1.188rem; font-weight: 600; color: var(--oak-fg); }
-  .oak-list-1 { line-height: 1.6; font-size: 0.938rem; color: var(--oak-fg); padding-inline-start: 1.25rem; }
-  .oak-text-4 { line-height: 1.55; font-size: 0.938rem; font-weight: 400; color: var(--oak-fg); }
-  .oak-heading-4 { line-height: 1.3; font-size: 1rem; font-weight: 600; color: var(--oak-fg); }
-  .oak-text-5 { line-height: 1.6; font-size: 0.938rem; font-weight: 400; color: var(--oak-text); }
-  .oak-text-6 { line-height: 1.4; font-size: 0.875rem; font-weight: 400; color: var(--oak-fg); }
-  .oak-link-2 { font-size: 0.938rem; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; color: #2563eb; }
-  .oak-text-7 { line-height: 1.5; font-size: 0.813rem; font-weight: 400; color: #64748b; }
-  .oak-heading-5 { line-height: 1.3; font-size: 1.625rem; font-weight: 700; color: var(--oak-fg); }
-  .oak-heading-6 { line-height: 1.3; font-size: 1.125rem; font-weight: 600; color: var(--oak-fg); }
-  .oak-text-8 { line-height: 1.5; font-size: 0.875rem; font-weight: 400; color: var(--oak-text); }
-  .oak-text-9 { line-height: 1.6; font-size: 0.938rem; font-weight: 400; color: var(--oak-fg); }
-  .oak-list-2 { line-height: 1.6; font-size: 0.875rem; color: var(--oak-text); padding-inline-start: 1.25rem; }
+  .oak-image-1 { object-fit: cover; object-position: 50% 50%; border-radius: 0.75rem; filter: brightness(100%) contrast(100%) saturate(100%); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18); }
+  .oak-heading-2 { line-height: 1.3; font-size: 2.125rem; font-weight: 700; color: var(--oak-fg); }
+  .oak-text-1 { line-height: 1.4; font-size: 0.938rem; font-weight: 400; color: #34568b; }
+  .oak-text-2 { line-height: 1.4; font-size: 0.875rem; font-weight: 400; color: #34568b; }
+  .oak-text-3 { line-height: 1.65; font-size: 0.938rem; font-weight: 400; color: var(--oak-text); }
+  .oak-heading-3 { line-height: 1.3; font-size: 1.25rem; font-weight: 600; color: var(--oak-fg); }
+  .oak-list-1 { line-height: 1.6; font-size: 0.875rem; color: var(--oak-text); padding-inline-start: 1.25rem; }
+  .oak-text-4 { line-height: 1.6; font-size: 0.875rem; font-weight: 400; color: var(--oak-text); }
+  .oak-heading-4 { line-height: 1.3; font-size: 1.125rem; font-weight: 600; color: var(--oak-fg); }
+  .oak-link-2 { font-size: 0.875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; color: #34568b; }
+  .oak-text-5 { line-height: 1.5; font-size: 0.813rem; font-weight: 400; color: #64748b; }
+  .oak-text-6 { line-height: 1.6; font-size: 0.938rem; font-weight: 400; color: var(--oak-text); }
+  .oak-text-7 { line-height: 1.5; font-size: 0.875rem; font-weight: 400; color: #34568b; }
 }
 
 @layer responsive {
@@ -290,17 +275,17 @@
     .oak-nav--horizontal.oak-nav-bp-640.oak-nav--mobile-bottom-tabs .oak-nav-list { flex-direction: row; justify-content: space-around; inline-size: 100%; }
   }
   @media (max-width: 640px) {
-    .el-page-content { inset-inline-start: 4.10%; inline-size: 91.79%; min-block-size: 87.813rem; }
-    .view-all-research-link { inline-size: min(100%, 326px); }
-    .el-page-content-2 { inset-inline-start: 4.10%; inline-size: 91.79%; min-block-size: 172.75rem; }
+    .el-page-content { inset-inline-start: 4.10%; inline-size: 91.79%; min-block-size: 97.875rem; }
+    .view-all-research-link { inline-size: min(100%, 270px); }
+    .el-page-content-2 { inset-inline-start: 4.10%; inline-size: 91.79%; min-block-size: 177.875rem; }
   }
   @media (min-width: 1120px) and (max-width: 1359px) {
-    .el-page-content { inset-inline-start: 19.53%; inline-size: 60.94%; }
-    .el-page-content-2 { inset-inline-start: 19.53%; inline-size: 60.94%; }
+    .el-page-content { inset-inline-start: 14.06%; inline-size: 71.88%; }
+    .el-page-content-2 { inset-inline-start: 14.06%; inline-size: 71.88%; }
   }
   @media (min-width: 1360px) {
-    .el-page-content { inset-inline-start: 22.92%; inline-size: 54.17%; }
-    .el-page-content-2 { inset-inline-start: 22.92%; inline-size: 54.17%; }
+    .el-page-content { inset-inline-start: 18.06%; inline-size: 63.89%; }
+    .el-page-content-2 { inset-inline-start: 18.06%; inline-size: 63.89%; }
   }
 }
 

@@ -28,159 +28,612 @@
 </script>
 <style>
   :root {
-    --fp-border: #e4e4e7;
-    --fp-muted: #52525b;
-    --fp-link: #1d4ed8;
-    --fp-btn-hover: #f4f4f5;
+    /* 8-point spacing scale */
+    --sp-1: 8px;
+    --sp-2: 16px;
+    --sp-3: 24px;
+    --sp-4: 32px;
+    --sp-5: 40px;
+    --sp-6: 48px;
+    --sp-8: 64px;
+
+    /* Typography scale */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 0.96875rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.75rem;
+    --text-3xl: 2.125rem;
+
+    /* Light Mode — Layered surfaces & Light Navy highlight palette */
+    --fp-bg-canvas: #f7f9fc;
+    --fp-bg-surface: #ffffff;
+    --fp-bg-subtle: #eff4fa;
+    --fp-nav-bg: rgba(255, 255, 255, 0.86);
+
+    --fp-text-primary: #111827;
+    --fp-text-secondary: #334155;
+    --fp-text-muted: #64748b;
+
+    --fp-navy: #34568b;
+    --fp-navy-hover: #25406b;
+    --fp-navy-soft: rgba(52, 86, 139, 0.09);
+    --fp-navy-soft-hover: rgba(52, 86, 139, 0.16);
+    --fp-navy-border: rgba(52, 86, 139, 0.24);
+
+    --fp-border: #e2e8f0;
+    --fp-border-strong: #cbd5e1;
+
+    --fp-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+    --fp-shadow-md: 0 2px 4px rgba(15, 23, 42, 0.03), 0 10px 28px -8px rgba(15, 23, 42, 0.07);
+    --fp-shadow-hover: 0 4px 10px rgba(52, 86, 139, 0.08), 0 14px 32px -10px rgba(15, 23, 42, 0.10);
+
+    --fp-radius-sm: 8px;
+    --fp-radius-md: 12px;
+    --fp-radius-lg: 16px;
+    --fp-ease: cubic-bezier(0.2, 0, 0, 1);
+
+    --oak-bg: var(--fp-bg-canvas);
+    --oak-fg: var(--fp-text-primary);
+    --oak-surface: var(--fp-bg-surface);
+    --oak-border: var(--fp-border);
   }
-  :root[data-theme='dark'], :root.oak-dark {
-    --oak-bg: #111113;
-    --oak-fg: #ececef;
-    --oak-surface: #18181b;
-    --oak-border: #27272a;
-    --fp-border: #27272a;
-    --fp-muted: #a1a1aa;
-    --fp-link: #93c5fd;
-    --fp-btn-hover: #27272a;
+
+  :root[data-theme='dark'],
+  :root.oak-dark {
+    --fp-bg-canvas: #0c1017;
+    --fp-bg-surface: #131924;
+    --fp-bg-subtle: #1a2333;
+    --fp-nav-bg: rgba(12, 16, 23, 0.86);
+
+    --fp-text-primary: #f1f5f9;
+    --fp-text-secondary: #cbd5e1;
+    --fp-text-muted: #94a3b8;
+
+    --fp-navy: #84abdf;
+    --fp-navy-hover: #a7c5ec;
+    --fp-navy-soft: rgba(132, 171, 223, 0.14);
+    --fp-navy-soft-hover: rgba(132, 171, 223, 0.22);
+    --fp-navy-border: rgba(132, 171, 223, 0.30);
+
+    --fp-border: #222c3c;
+    --fp-border-strong: #324056;
+
+    --fp-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --fp-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.32), 0 12px 32px -10px rgba(0, 0, 0, 0.48);
+    --fp-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.38), 0 16px 36px -10px rgba(0, 0, 0, 0.56);
+
+    --oak-bg: var(--fp-bg-canvas);
+    --oak-fg: var(--fp-text-primary);
+    --oak-surface: var(--fp-bg-surface);
+    --oak-border: var(--fp-border);
   }
+
+  html {
+    background-color: var(--fp-bg-canvas);
+    scroll-behavior: smooth;
+  }
+
   body {
-    background-color: var(--oak-bg, #ffffff);
-    color: var(--oak-fg, #18181b);
+    margin: 0;
+    background-color: var(--fp-bg-canvas);
+    color: var(--fp-text-primary);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: var(--text-base);
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+
+  /* Global link reset: ZERO underlines anywhere */
+  .oak-page a,
+  .oak-page a:hover,
+  .oak-page a:focus,
+  .oak-page a:active,
+  .oak-page .oak-nav-link,
+  .oak-page .oak-nav-link:hover,
+  .oak-page .oak-nav-link.is-active,
+  .oak-page .oak-link,
+  .oak-page .oak-link:hover {
+    text-decoration: none !important;
+    color: var(--fp-navy);
+    transition: color 160ms var(--fp-ease), background-color 160ms var(--fp-ease), border-color 160ms var(--fp-ease), transform 160ms var(--fp-ease), box-shadow 160ms var(--fp-ease);
+  }
+
+  .oak-page a:hover {
+    color: var(--fp-navy-hover);
+  }
+
   .oak-page {
-    background-color: var(--oak-bg, #ffffff);
+    background-color: var(--fp-bg-canvas) !important;
     min-block-size: 100dvh !important;
     block-size: auto !important;
-    padding-bottom: 3rem;
+    padding-bottom: var(--sp-8);
   }
-  .oak-page > [aria-label="Page Content"] {
-    position: relative !important;
-    inset: auto !important;
-    inline-size: min(780px, calc(100% - 2rem)) !important;
-    margin: 2.5rem auto 0 !important;
-    block-size: auto !important;
-    min-block-size: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    flex-wrap: nowrap !important;
-    gap: 1.75rem !important;
-  }
-  .oak-page > [aria-label="Page Content"] > * {
-    flex: 0 0 auto !important;
+
+  /* ========================================================================
+     SINGLE-LINE FROSTED MENUBAR
+     ======================================================================== */
+  .oak-page .oak-nav {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 50 !important;
     inline-size: 100% !important;
-    block-size: auto !important;
-    min-block-size: 0 !important;
+    block-size: 64px !important;
+    min-block-size: 64px !important;
+    padding-block: 0 !important;
+    padding-inline: max(var(--sp-2), calc((100% - 920px) / 2)) !important;
+    background: var(--fp-nav-bg) !important;
+    backdrop-filter: blur(12px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--fp-border) !important;
+    border-radius: 0 !important;
+    box-shadow: var(--fp-shadow-sm) !important;
+    display: grid !important;
+    grid-template-columns: auto 1fr auto !important;
+    align-items: center !important;
+    gap: var(--sp-3) !important;
+  }
+
+  .oak-page .oak-nav-start {
+    display: flex !important;
+    align-items: center !important;
     flex-wrap: nowrap !important;
   }
-  .oak-page [aria-label="Page Content"] header > *,
-  .oak-page [aria-label="Page Content"] section > *,
-  .oak-page [aria-label="Page Content"] footer > * {
-    flex: 0 0 auto !important;
-    block-size: auto !important;
-    min-block-size: 0 !important;
-    margin: 0;
+
+  .oak-page .oak-nav-brand {
+    font-size: 1.0625rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--fp-text-primary) !important;
+    white-space: nowrap !important;
   }
-  /* Portrait + Intro top row */
-  .oak-page [aria-label="Profile Header"] {
+
+  .oak-page dialog.oak-nav-drawer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  .oak-page .oak-nav-list {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
     display: flex !important;
     flex-direction: row !important;
+    flex-wrap: nowrap !important;
     align-items: center !important;
-    gap: 1.5rem !important;
-    inline-size: 100% !important;
-    block-size: auto !important;
+    gap: var(--sp-1) !important;
   }
-  .oak-page [aria-label="Profile Header"] > img.oak-img {
-    inline-size: 148px !important;
-    block-size: 148px !important;
-    flex: 0 0 148px !important;
-    object-fit: cover !important;
-    border-radius: 10px !important;
-    border: 1px solid var(--fp-border) !important;
+
+  .oak-page .oak-nav-list li {
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
   }
-  .oak-page [aria-label="Profile Identity"] {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 0.4rem !important;
-    flex: 1 1 auto !important;
-    min-inline-size: 0 !important;
-    block-size: auto !important;
-  }
-  @media (max-width: 600px) {
-    .oak-page [aria-label="Profile Header"] {
-      flex-direction: column !important;
-      align-items: flex-start !important;
-      gap: 1rem !important;
-    }
-    .oak-page [aria-label="Profile Header"] > img.oak-img {
-      inline-size: 124px !important;
-      block-size: 124px !important;
-      flex: 0 0 124px !important;
-    }
-  }
-  .oak-page hr.oak-divider {
-    border: 0;
-    border-top: 1px solid var(--fp-border);
-    background: transparent !important;
-    block-size: 1px !important;
-    margin: 0.25rem 0;
-  }
-  .oak-page ul {
-    padding-left: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-  }
-  .oak-page a {
-    color: var(--fp-link);
-    text-underline-offset: 3px;
-  }
-  .oak-page .oak-nav {
-    border-bottom: 1px solid var(--fp-border);
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    padding-inline: max(1.5rem, calc((100% - 780px) / 2)) !important;
-  }
-  .oak-page .oak-nav-brand {
-    font-weight: 600;
-    letter-spacing: -0.015em;
-  }
+
   .oak-page .oak-nav-link {
-    font-weight: 500;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 6px 14px !important;
+    border-radius: var(--fp-radius-sm) !important;
+    font-size: var(--text-sm) !important;
+    font-weight: 500 !important;
+    color: var(--fp-text-secondary) !important;
+    white-space: nowrap !important;
   }
+
+  .oak-page .oak-nav-link:hover {
+    color: var(--fp-navy) !important;
+    background-color: var(--fp-navy-soft) !important;
+  }
+
   .oak-page .oak-nav-link.is-active {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    color: var(--fp-navy) !important;
+    background-color: var(--fp-navy-soft) !important;
+    font-weight: 600 !important;
   }
-  /* Icon-only dark/light mode toggle button */
+
+  .oak-page .oak-nav-end {
+    display: flex !important;
+    align-items: center !important;
+    gap: var(--sp-1) !important;
+  }
+
+  /* Icon-only Dark/Light Theme Toggle */
   .oak-page .oak-theme-toggle {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    inline-size: 34px !important;
-    block-size: 34px !important;
+    inline-size: 36px !important;
+    block-size: 36px !important;
     padding: 0 !important;
     border: 1px solid var(--fp-border) !important;
-    border-radius: 8px !important;
-    background: transparent !important;
-    color: var(--oak-fg, #18181b) !important;
+    border-radius: var(--fp-radius-sm) !important;
+    background: var(--fp-bg-surface) !important;
+    color: var(--fp-text-secondary) !important;
+    box-shadow: var(--fp-shadow-sm) !important;
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    transition: background-color 160ms var(--fp-ease), border-color 160ms var(--fp-ease), color 160ms var(--fp-ease), transform 160ms var(--fp-ease);
   }
+
   .oak-page .oak-theme-toggle:hover {
-    background: var(--fp-btn-hover) !important;
+    background: var(--fp-navy-soft) !important;
+    border-color: var(--fp-navy-border) !important;
+    color: var(--fp-navy) !important;
+    transform: translateY(-1px);
   }
+
   .oak-page .oak-theme-toggle svg {
     width: 17px;
     height: 17px;
     display: block;
   }
+
   .oak-page .oak-theme-toggle .oak-icon-sun { display: none; }
   .oak-page .oak-theme-toggle .oak-icon-moon { display: block; }
   :root.oak-dark .oak-page .oak-theme-toggle .oak-icon-sun,
   :root[data-theme='dark'] .oak-page .oak-theme-toggle .oak-icon-sun { display: block; }
   :root.oak-dark .oak-page .oak-theme-toggle .oak-icon-moon,
   :root[data-theme='dark'] .oak-page .oak-theme-toggle .oak-icon-moon { display: none; }
+
+  /* ========================================================================
+     12-COLUMN GRID SYSTEM & 8-POINT SPACING
+     ======================================================================== */
+  .oak-page > [aria-label="Page Content"] {
+    position: relative !important;
+    inset: auto !important;
+    inline-size: min(920px, calc(100% - 32px)) !important;
+    margin: var(--sp-5) auto 0 !important;
+    block-size: auto !important;
+    min-block-size: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    column-gap: var(--sp-3) !important;
+    row-gap: var(--sp-3) !important;
+    align-items: stretch !important;
+  }
+
+  .oak-page > [aria-label="Page Content"] > * {
+    grid-column: 1 / -1 !important;
+    inline-size: 100% !important;
+    block-size: auto !important;
+    min-block-size: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Hide legacy dividers in favor of layered surface elevation */
+  .oak-page > [aria-label="Page Content"] > hr.oak-divider {
+    display: none !important;
+  }
+
+  /* Elevated surface sections (layered depth + soft shadows) */
+  .oak-page > [aria-label="Page Content"] > section {
+    background-color: var(--fp-bg-surface) !important;
+    border: 1px solid var(--fp-border) !important;
+    border-radius: var(--fp-radius-md) !important;
+    padding: var(--sp-4) !important;
+    box-shadow: var(--fp-shadow-md) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: var(--sp-2) !important;
+    transition: border-color 180ms var(--fp-ease), box-shadow 180ms var(--fp-ease);
+  }
+
+  .oak-page > [aria-label="Page Content"] > section:hover {
+    border-color: var(--fp-border-strong) !important;
+  }
+
+  .oak-page [aria-label="Page Content"] section > *,
+  .oak-page [aria-label="Page Content"] footer > * {
+    flex: 0 0 auto !important;
+    block-size: auto !important;
+    min-block-size: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* 12-column desktop split: Research Interests (6 cols) + Recent Updates (6 cols) */
+  .oak-page > [aria-label="Page Content"] > section[aria-label="Research Interests"] {
+    grid-column: 1 / 7 !important;
+  }
+
+  .oak-page > [aria-label="Page Content"] > section[aria-label="Recent Updates"] {
+    grid-column: 7 / 13 !important;
+  }
+
+  /* Hero section with subtle Light Navy top accent border */
+  .oak-page > [aria-label="Page Content"] > section[aria-label="Intro & Bio"] {
+    border-top: 3px solid var(--fp-navy) !important;
+    padding: var(--sp-5) var(--sp-4) var(--sp-4) !important;
+    gap: var(--sp-3) !important;
+  }
+
+  /* Hero internal 12-column grid: Portrait (3 cols) + Identity (9 cols) */
+  .oak-page [aria-label="Profile Header"] {
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: var(--sp-3) !important;
+    align-items: center !important;
+    inline-size: 100% !important;
+    block-size: auto !important;
+  }
+
+  .oak-page [aria-label="Profile Header"] > img.oak-img {
+    grid-column: 1 / 4 !important;
+    inline-size: 152px !important;
+    block-size: 152px !important;
+    object-fit: cover !important;
+    border-radius: var(--fp-radius-md) !important;
+    border: 2px solid var(--fp-border) !important;
+    box-shadow: var(--fp-shadow-md) !important;
+    transition: border-color 180ms var(--fp-ease), transform 180ms var(--fp-ease);
+  }
+
+  .oak-page [aria-label="Profile Header"] > img.oak-img:hover {
+    border-color: var(--fp-navy-border) !important;
+    transform: translateY(-1px);
+  }
+
+  .oak-page [aria-label="Profile Identity"] {
+    grid-column: 4 / 13 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: var(--sp-1) !important;
+    min-inline-size: 0 !important;
+    block-size: auto !important;
+  }
+
+  /* Typography Hierarchy */
+  .oak-page h1 {
+    font-size: var(--text-3xl) !important;
+    font-weight: 700 !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.03em !important;
+    color: var(--fp-text-primary) !important;
+  }
+
+  .oak-page h2 {
+    font-size: var(--text-xl) !important;
+    font-weight: 650 !important;
+    line-height: 1.3 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--fp-text-primary) !important;
+    padding-bottom: var(--sp-1) !important;
+    border-bottom: 1px solid var(--fp-border) !important;
+    margin-bottom: 4px !important;
+  }
+
+  .oak-page h3 {
+    font-size: var(--text-lg) !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    letter-spacing: -0.015em !important;
+    color: var(--fp-text-primary) !important;
+    margin-top: var(--sp-1) !important;
+  }
+
+  .oak-page p {
+    font-size: var(--text-base) !important;
+    line-height: 1.68 !important;
+    color: var(--fp-text-secondary) !important;
+  }
+
+  .oak-page [aria-label="Profile Identity"] p:first-of-type {
+    font-size: var(--text-base) !important;
+    font-weight: 500 !important;
+    color: var(--fp-navy) !important;
+  }
+
+  /* Research page header: transparent editorial banner */
+  .oak-page > [aria-label="Page Content"] > section[aria-label="Research Page Header"] {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: var(--sp-1) 0 var(--sp-1) !important;
+    gap: var(--sp-1) !important;
+  }
+
+  /* Research entries: subtle Light Navy left border accent + hover depth */
+  .oak-page > [aria-label="Page Content"] > section[aria-label$=" Entry"] {
+    border-left: 3px solid var(--fp-navy) !important;
+    gap: 12px !important;
+  }
+
+  .oak-page > [aria-label="Page Content"] > section[aria-label$=" Entry"]:hover {
+    box-shadow: var(--fp-shadow-hover) !important;
+    border-color: var(--fp-navy-border) !important;
+    border-left-color: var(--fp-navy) !important;
+  }
+
+  .oak-page > [aria-label="Page Content"] > section[aria-label$=" Entry"] h2 {
+    border-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .oak-page > [aria-label="Page Content"] > section[aria-label$=" Entry"] p:first-of-type {
+    font-size: var(--text-sm) !important;
+    font-weight: 500 !important;
+    color: var(--fp-navy) !important;
+  }
+
+  /* Clean bullets (never affecting navbar list) */
+  .oak-page ul:not(.oak-nav-list) {
+    margin: 0 !important;
+    padding-left: 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: var(--sp-1) !important;
+    color: var(--fp-text-secondary) !important;
+  }
+
+  .oak-page ul:not(.oak-nav-list) li {
+    font-size: var(--text-sm) !important;
+    line-height: 1.6 !important;
+  }
+
+  .oak-page ul:not(.oak-nav-list) li::marker {
+    color: var(--fp-navy);
+  }
+
+  /* Component consistency: Action Link Pills (Light Navy soft tint, zero underlines) */
+  .oak-page [aria-label="Contact & Profiles"],
+  .oak-page [aria-label$=" Links"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: var(--sp-1) !important;
+    margin-top: 4px !important;
+  }
+
+  .oak-page [aria-label="Contact & Profiles"] a,
+  .oak-page [aria-label$=" Links"] a,
+  .oak-page a.oak-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 6px 12px !important;
+    border-radius: var(--fp-radius-sm) !important;
+    border: 1px solid var(--fp-navy-border) !important;
+    background-color: var(--fp-navy-soft) !important;
+    color: var(--fp-navy) !important;
+    font-size: var(--text-sm) !important;
+    font-weight: 550 !important;
+    line-height: 1.25 !important;
+  }
+
+  .oak-page [aria-label="Contact & Profiles"] a:hover,
+  .oak-page [aria-label$=" Links"] a:hover,
+  .oak-page a.oak-link:hover {
+    background-color: var(--fp-navy) !important;
+    border-color: var(--fp-navy) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: var(--fp-shadow-sm);
+  }
+
+  :root.oak-dark .oak-page [aria-label="Contact & Profiles"] a:hover,
+  :root[data-theme='dark'] .oak-page [aria-label="Contact & Profiles"] a:hover,
+  :root.oak-dark .oak-page [aria-label$=" Links"] a:hover,
+  :root[data-theme='dark'] .oak-page [aria-label$=" Links"] a:hover,
+  :root.oak-dark .oak-page a.oak-link:hover,
+  :root[data-theme='dark'] .oak-page a.oak-link:hover {
+    color: #0c1017 !important;
+  }
+
+  /* Inline DOI links in Recent Updates */
+  .oak-page [aria-label="Recent Updates"] a {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 2px 8px !important;
+    margin-left: 4px !important;
+    border-radius: 6px !important;
+    background-color: var(--fp-navy-soft) !important;
+    color: var(--fp-navy) !important;
+    font-size: var(--text-xs) !important;
+    font-weight: 600 !important;
+  }
+
+  .oak-page [aria-label="Recent Updates"] a:hover {
+    background-color: var(--fp-navy-soft-hover) !important;
+  }
+
+  .oak-page [aria-label="Recent Updates"] strong {
+    color: var(--fp-text-primary) !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Footer */
+  .oak-page > [aria-label="Page Content"] > footer {
+    padding: var(--sp-3) 0 0 !important;
+    border-top: 1px solid var(--fp-border) !important;
+    margin-top: var(--sp-2) !important;
+  }
+
+  .oak-page > [aria-label="Page Content"] > footer p {
+    font-size: var(--text-xs) !important;
+    color: var(--fp-text-muted) !important;
+  }
+
+  .oak-page > [aria-label="Page Content"] > footer a {
+    font-weight: 500 !important;
+    color: var(--fp-navy) !important;
+  }
+
+  /* ========================================================================
+     RESPONSIVE BREAKPOINTS (1024px / 768px / 640px)
+     ======================================================================== */
+  @media (max-width: 768px) {
+    .oak-page > [aria-label="Page Content"] {
+      margin-top: var(--sp-3) !important;
+      row-gap: var(--sp-2) !important;
+    }
+
+    .oak-page > [aria-label="Page Content"] > section {
+      padding: var(--sp-3) !important;
+    }
+
+    .oak-page > [aria-label="Page Content"] > section[aria-label="Research Interests"],
+    .oak-page > [aria-label="Page Content"] > section[aria-label="Recent Updates"] {
+      grid-column: 1 / -1 !important;
+    }
+
+    .oak-page [aria-label="Profile Header"] {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: var(--sp-2) !important;
+    }
+
+    .oak-page [aria-label="Profile Header"] > img.oak-img {
+      inline-size: 120px !important;
+      block-size: 120px !important;
+    }
+
+    .oak-page h1 {
+      font-size: var(--text-2xl) !important;
+    }
+  }
+
+  @media (max-width: 640px) {
+    /* Keep single-line menubar clean on narrow mobile screens too */
+    .oak-page .oak-nav {
+      grid-template-columns: auto 1fr auto !important;
+      gap: var(--sp-1) !important;
+    }
+
+    .oak-page .oak-nav-toggle {
+      display: none !important;
+    }
+
+    .oak-page dialog.oak-nav-drawer,
+    .oak-page dialog.oak-nav-drawer:not([open]):not(.is-open) {
+      display: flex !important;
+      position: static !important;
+      inset: auto !important;
+      justify-content: flex-end !important;
+    }
+
+    .oak-page .oak-nav-drawer-head {
+      display: none !important;
+    }
+
+    .oak-page .oak-nav-brand {
+      font-size: 0.9375rem !important;
+    }
+
+    .oak-page .oak-nav-link {
+      padding: 6px 10px !important;
+      font-size: 0.8125rem !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -189,7 +642,7 @@
       <div class="oak-nav-start">
         <div class="oak-nav-brand">Farid Parsa</div>
       </div>
-      <dialog class="oak-nav-drawer" id="nav-drawer-acorn_1798837123367_3_87" aria-label="Primary Navigation">
+      <dialog class="oak-nav-drawer" id="nav-drawer-acorn_1798838174043_3_755" aria-label="Primary Navigation">
         <div class="oak-nav-drawer-head">
           <button type="button" class="oak-nav-drawer-close" aria-label="Close menu">&times;</button>
         </div>
@@ -200,7 +653,7 @@
       </dialog>
       <div class="oak-nav-end">
         <button type="button" class="oak-nav-theme oak-theme-toggle" data-oak-theme-toggle="true" aria-label="Toggle dark mode">&#9790; Dark Mode</button>
-        <button type="button" class="oak-nav-toggle" aria-expanded="false" aria-controls="nav-drawer-acorn_1798837123367_3_87" aria-label="Toggle navigation menu">&#9776;</button>
+        <button type="button" class="oak-nav-toggle" aria-expanded="false" aria-controls="nav-drawer-acorn_1798838174043_3_755" aria-label="Toggle navigation menu">&#9776;</button>
       </div>
     </nav>
     <div class="el-page-content oak-box-1" aria-label="Page Content">
@@ -210,13 +663,12 @@
           <div class="profile-identity oak-box-2" aria-label="Profile Identity">
             <h1 class="name-heading oak-heading-2">Farid Parsa</h1>
             <p class="role-location oak-text-1">Systems Researcher &amp; Builder · New Bedford, Massachusetts</p>
-            <p class="contact-profiles oak-text-2"><a href="mailto:farid.parsa@outlook.com" style="color:inherit;text-decoration:underline;">farid.parsa@outlook.com</a>   ·   <a href="https://github.com/faridparsa" style="color:inherit;text-decoration:underline;">GitHub</a></p>
+            <p class="contact-profiles oak-text-2"><a href="mailto:farid.parsa@outlook.com" style="color:inherit;text-decoration:underline;">farid.parsa@outlook.com</a> <a href="https://github.com/faridparsa" style="color:inherit;text-decoration:underline;">GitHub</a></p>
           </div>
         </div>
         <p class="bio-paragraph-1 oak-text-3">I am a systems researcher and builder based in New Bedford, MA, working at the intersection of Computer Science, Information Systems, and Technology Management.</p>
         <p class="bio-paragraph-2 oak-text-3">My work examines how people design, govern, and verify software built with autonomous AI agents. I focus on fail-closed execution boundaries for language-model tool use, human-in-the-loop control planes, and local-first authoring architectures.</p>
       </section>
-      <hr class="section-divider oak-line-1 oak-divider" />
       <section class="research-interests oak-box-2" aria-label="Research Interests">
         <h2 class="research-interests-heading oak-heading-3">Research interests</h2>
         <ul class="research-interests-list oak-list-1">
@@ -227,26 +679,23 @@
           <li>Technology management and the economics of AI adoption</li>
         </ul>
       </section>
-      <hr class="section-divider-2 oak-line-1 oak-divider" />
       <section class="recent-updates oak-box-2" aria-label="Recent Updates">
         <h2 class="recent-updates-heading oak-heading-3">Recent updates</h2>
         <p class="update-1 oak-text-4"><strong>Dec 2026</strong> — Published the Sherman St preprint on fail-closed capability governance for desktop AI agents on Zenodo. <a href="https://doi.org/10.5281/zenodo.25657473" style="color:inherit;text-decoration:underline;">DOI</a></p>
         <p class="update-2 oak-text-4"><strong>Dec 2026</strong> — Released Oak Studio v1.0 and accompanying compiler preprint on Zenodo. <a href="https://doi.org/10.5281/zenodo.25047878" style="color:inherit;text-decoration:underline;">DOI</a></p>
       </section>
-      <hr class="section-divider-3 oak-line-1 oak-divider" />
       <section class="selected-preprints-systems oak-box-2" aria-label="Selected Preprints &amp; Systems">
         <h2 class="selected-work-heading oak-heading-3">Selected preprints &amp; systems</h2>
         <h3 class="sherman-st-title oak-heading-4">Sherman St (2026)</h3>
-        <p class="sherman-st-summary oak-text-5">A native macOS (Swift 6) control plane with zero third-party runtime dependencies (262 Swift files, 159,758 LOC) connecting AI clients to a Mac, an off-screen Virtual Display, isolated macOS/ARM64 Linux VMs, and remote SSH hosts across 62 governed MCP tools.</p>
-        <p class="sherman-st-links oak-text-6"><a href="https://doi.org/10.5281/zenodo.25657473" style="color:inherit;text-decoration:underline;">Preprint (DOI)</a>   ·   <a href="https://github.com/faridparsa/shermanSt" style="color:inherit;text-decoration:underline;">Code</a>   ·   <a href="https://faridparsa.github.io/shermanSt/" style="color:inherit;text-decoration:underline;">Project Page</a></p>
+        <p class="sherman-st-summary oak-text-3">A native macOS (Swift 6) control plane with zero third-party runtime dependencies (262 Swift files, 159,758 LOC) connecting AI clients to a Mac, an off-screen Virtual Display, isolated macOS/ARM64 Linux VMs, and remote SSH hosts across 62 governed MCP tools.</p>
+        <p class="sherman-st-links oak-text-2"><a href="https://doi.org/10.5281/zenodo.25657473" style="color:inherit;text-decoration:underline;">Preprint (DOI)</a> <a href="https://github.com/faridparsa/shermanSt" style="color:inherit;text-decoration:underline;">Code</a> <a href="https://faridparsa.github.io/shermanSt/" style="color:inherit;text-decoration:underline;">Project Page</a></p>
         <h3 class="el-oak-studio-the-oak-compiler-title oak-heading-4">Oak Studio &amp; The Oak Compiler (2026)</h3>
-        <p class="el-oak-studio-the-oak-compiler-summary oak-text-5">A zero-backend, local-first visual web authoring environment and three-stage static site compiler (reconciler.js -&gt; typed OakIR -&gt; @layer CSS and semantic HTML5) built in vanilla ES modules with IndexedDB persistence around one recursive primitive (Oak -&gt; Page -&gt; View -&gt; Acorn).</p>
-        <p class="el-oak-studio-the-oak-compiler-links oak-text-6"><a href="https://doi.org/10.5281/zenodo.25047878" style="color:inherit;text-decoration:underline;">Preprint (DOI)</a>   ·   <a href="https://github.com/faridparsa/oak" style="color:inherit;text-decoration:underline;">Code</a>   ·   <a href="https://faridparsa.github.io/oak/" style="color:inherit;text-decoration:underline;">Live Demo</a></p>
+        <p class="el-oak-studio-the-oak-compiler-summary oak-text-3">A zero-backend, local-first visual web authoring environment and three-stage static site compiler (reconciler.js -&gt; typed OakIR -&gt; @layer CSS and semantic HTML5) built in vanilla ES modules with IndexedDB persistence around one recursive primitive (Oak -&gt; Page -&gt; View -&gt; Acorn).</p>
+        <p class="el-oak-studio-the-oak-compiler-links oak-text-2"><a href="https://doi.org/10.5281/zenodo.25047878" style="color:inherit;text-decoration:underline;">Preprint (DOI)</a> <a href="https://github.com/faridparsa/oak" style="color:inherit;text-decoration:underline;">Code</a> <a href="https://faridparsa.github.io/oak/" style="color:inherit;text-decoration:underline;">Live Demo</a></p>
         <a class="view-all-research-link oak-link-2 oak-link" href="research.html">View all research &amp; systems →</a>
       </section>
-      <hr class="section-divider-4 oak-line-1 oak-divider" />
       <footer class="site-footer oak-box-2" aria-label="Site Footer">
-        <p class="footer-text oak-text-7">Farid Parsa · New Bedford, Massachusetts  —  Built with <a href="https://faridparsa.github.io/oak/" style="color:inherit;text-decoration:underline;">Oak Studio</a> · Updated January 2027</p>
+        <p class="footer-text oak-text-5">Farid Parsa · New Bedford, Massachusetts — Built with <a href="https://faridparsa.github.io/oak/" style="color:inherit;text-decoration:underline;">Oak Studio</a> · Updated January 2027</p>
       </footer>
     </div>
     <div class="oak-target-backdrop" id="oak-target-backdrop"></div>
