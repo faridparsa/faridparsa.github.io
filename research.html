@@ -642,12 +642,12 @@
 </style>
 </head>
 <body>
-  <main class="oak-page page-page_1798845859626_1_879">
+  <main class="oak-page page-page_1798848482280_1_305">
     <nav class="top-navbar-2 oak-nav-1 oak-nav oak-nav--horizontal oak-nav--sticky oak-nav--mobile-drawer oak-nav-bp-640" data-oak-collapse-at="640" aria-label="Primary Navigation">
       <div class="oak-nav-start">
         <div class="oak-nav-brand">Farid Parsa</div>
       </div>
-      <dialog class="oak-nav-drawer" id="nav-drawer-acorn_1798845859629_124_384" aria-label="Primary Navigation">
+      <dialog class="oak-nav-drawer" id="nav-drawer-acorn_1798848482283_124_681" aria-label="Primary Navigation">
         <div class="oak-nav-drawer-head">
           <button type="button" class="oak-nav-drawer-close" aria-label="Close menu">&times;</button>
         </div>
@@ -658,7 +658,7 @@
       </dialog>
       <div class="oak-nav-end">
         <button type="button" class="oak-nav-theme oak-theme-toggle" data-oak-theme-toggle="true" aria-label="Toggle dark mode">&#9790; Dark Mode</button>
-        <button type="button" class="oak-nav-toggle" aria-expanded="false" aria-controls="nav-drawer-acorn_1798845859629_124_384" aria-label="Toggle navigation menu">&#9776;</button>
+        <button type="button" class="oak-nav-toggle" aria-expanded="false" aria-controls="nav-drawer-acorn_1798848482283_124_681" aria-label="Toggle navigation menu">&#9776;</button>
       </div>
     </nav>
     <div class="el-page-content-2 oak-box-1" aria-label="Page Content">
@@ -669,48 +669,48 @@
       <section class="sherman-st-entry oak-box-2" aria-label="Sherman St Entry">
         <h2 class="sherman-st-heading oak-heading-3">Sherman St</h2>
         <p class="sherman-st-subtitle oak-text-7">A Linearizable, Descriptor-Pinned Local Authorization Control Plane for Desktop AI Agents  ·  2026 · v1.4.1 · Preprint &amp; Open Source</p>
-        <p class="sherman-st-summary-2 oak-text-3">A native macOS (Swift 6) control plane with zero third-party runtime dependencies (262 Swift files, 159,758 LOC) connecting AI clients to a Mac, an off-screen Virtual Display, isolated macOS/ARM64 Linux VMs, and remote SSH hosts across 62 governed MCP tools.</p>
+        <p class="sherman-st-summary-2 oak-text-3">A native macOS (Swift 6) control plane with zero third-party runtime dependencies connecting AI clients to a local Mac, an off-screen Virtual Display, isolated macOS and ARM64 Linux VMs, and remote SSH hosts across 62 governed MCP tools.</p>
         <ul class="sherman-st-highlights oak-list-1">
-          <li>Converges all three MCP transports on a single linearizable CanonicalCommitAuthority and per-(Connection x Target) firewall (ScopedProfileStore), with openat/O_NOFOLLOW path pinning, SHA-256 edit verification, one-use approval ledgers, and permanent deletion disabled in v1.x.</li>
-          <li>Measured Apple Silicon p50 latency: 0.0593 ms for CanonicalCommitAuthority, 0.2197 ms for local MCP file.read, and 16.4823 ms for CGWindowList anti-self-approval hit-testing.</li>
-          <li>Verified by 2,464 automated invariants in the v1.0 baseline (57 suites) plus 34 core invariant suites, 180 Agent VM/PiP invariants, 108 local MCP end-to-end checks, 31 GUI policy checks, and 21 Linux guest agent self-tests in v1.4.1.</li>
+          <li>Converges stdio, loopback HTTP, and encrypted tunnel transports on a single linearizable commit authority with per-(Connection x Target) access rules, descriptor-pinned path resolution, SHA-256 edit verification, one-use approval ledgers, and permanent deletion disabled in v1.x.</li>
+          <li>Measured Apple Silicon median latency: 0.06 ms for commit authority checks, 0.22 ms for local file reads, and 16.5 ms for anti-self-approval hit-testing.</li>
+          <li>Validated security and policy properties across automated invariant, core, VM, MCP end-to-end, GUI policy, and Linux guest agent test suites.</li>
         </ul>
         <p class="sherman-st-links-2 oak-text-2"><a href="https://doi.org/10.5281/zenodo.25657473" style="color:inherit;text-decoration:underline;">Preprint (DOI)</a> <a href="https://github.com/faridparsa/shermanSt" style="color:inherit;text-decoration:underline;">Code</a> <a href="https://faridparsa.github.io/shermanSt/" style="color:inherit;text-decoration:underline;">Project Page</a></p>
       </section>
       <section class="el-oak-studio-the-oak-compiler-entry oak-box-2" aria-label="Oak Studio &amp; The Oak Compiler Entry">
         <h2 class="el-oak-studio-the-oak-compiler-heading oak-heading-3">Oak Studio &amp; The Oak Compiler</h2>
         <p class="el-oak-studio-the-oak-compiler-subtitle oak-text-7">Recursive Nested Canvas and Deterministic Multi-Viewport Compiler for Local-First Web Authoring  ·  2026 · v1.0 · Preprint &amp; Open Source</p>
-        <p class="el-oak-studio-the-oak-compiler-summary-2 oak-text-3">A zero-backend, local-first visual web authoring environment and three-stage static site compiler (reconciler.js -&gt; typed OakIR -&gt; @layer CSS and semantic HTML5) built in vanilla ES modules with IndexedDB persistence around one recursive primitive (Oak -&gt; Page -&gt; View -&gt; Acorn).</p>
+        <p class="el-oak-studio-the-oak-compiler-summary-2 oak-text-3">A zero-backend, local-first visual web authoring environment and three-stage deterministic compiler (reconciler -&gt; typed intermediate representation -&gt; @layer CSS and semantic HTML5) built in vanilla ES modules with IndexedDB persistence around a single recursive primitive (Oak -&gt; Page -&gt; View -&gt; Acorn).</p>
         <ul class="el-oak-studio-the-oak-compiler-highlights oak-list-1">
-          <li>A shared compiler pipeline drives both the in-studio preview iframe and static .zip export, hoisting --oak-* design tokens and deduplicating shared .oak-* classes across four responsive viewports.</li>
-          <li>Evaluated across 5 projects in Chrome CDP and Lighthouse: 82/82 unit and integration tests passing, 162/162 real-browser E2E parity checks (390-1920 px), and 100% clamped freeform parity (50/50 within 1 px).</li>
-          <li>Reduced HTML size by 51.11%-74.88% across four multi-page sites while achieving Lighthouse scores of 100 Performance and 96 Best Practices.</li>
+          <li>One shared compiler pipeline drives both live studio preview and static .zip export, hoisting design tokens and deduplicating shared CSS classes across four responsive viewports.</li>
+          <li>Evaluated across five projects in headless Chrome and Lighthouse, passing all unit, integration, cross-viewport parity (390-1920 px), and clamped freeform layout checks.</li>
+          <li>Reduced HTML size by 51%-75% across four multi-page sites while achieving Lighthouse scores of 100 Performance and 96 Best Practices.</li>
         </ul>
         <p class="el-oak-studio-the-oak-compiler-links-2 oak-text-2"><a href="https://doi.org/10.5281/zenodo.25047878" style="color:inherit;text-decoration:underline;">Preprint (DOI)</a> <a href="https://github.com/faridparsa/oak" style="color:inherit;text-decoration:underline;">Code</a> <a href="https://faridparsa.github.io/oak/" style="color:inherit;text-decoration:underline;">Live Demo</a></p>
       </section>
       <section class="dcl-desktop-commander-local-entry oak-box-2" aria-label="DCL (Desktop Commander Local) Entry">
         <h2 class="dcl-desktop-commander-local-heading oak-heading-3">DCL (Desktop Commander Local)</h2>
         <p class="dcl-desktop-commander-local-subtitle oak-text-7">Keychain-Isolated macOS Tunnel Control App for Local MCP  ·  2026 · v1.0.0 · Open Source</p>
-        <p class="dcl-desktop-commander-local-summary oak-text-3">A native SwiftUI macOS control app (DCL.app) that installs and verifies Desktop Commander, stores the runtime API key exclusively in macOS Keychain, generates an isolated tunnel-client profile, and supervises the local tunnel process.</p>
+        <p class="dcl-desktop-commander-local-summary oak-text-3">A native SwiftUI macOS control app that installs and verifies Desktop Commander, stores the runtime API key exclusively in macOS Keychain, generates an isolated tunnel profile, and supervises the local tunnel process.</p>
         <ul class="dcl-desktop-commander-local-highlights oak-list-1">
-          <li>Injects the runtime API key solely into the tunnel-client child process environment (env:CONTROL_PLANE_API_KEY) without writing secrets to YAML, preferences, CLI arguments, or logs.</li>
-          <li>Isolates Desktop Commander inside a private 0700 runtime HOME (with 0600 tunnel profile and JSONL command history) enforcing non-empty directory allowlists, blocked commands, file line limits, MCP stdio verification (verify-mcp.mjs), and secret-redacted command history.</li>
+          <li>Passes the runtime API key solely to the tunnel child process environment without writing secrets to config files, preferences, CLI arguments, or logs.</li>
+          <li>Isolates Desktop Commander inside a private 0700 runtime home directory enforcing directory allowlists, command blocking, file line limits, MCP stdio verification, and secret-redacted JSONL audit logs.</li>
         </ul>
         <p class="dcl-desktop-commander-local-links oak-text-2"><a href="https://github.com/faridparsa/dcl" style="color:inherit;text-decoration:underline;">Code</a></p>
       </section>
       <section class="desktop-assistant-entry oak-box-2" aria-label="Desktop Assistant Entry">
         <h2 class="desktop-assistant-heading oak-heading-3">Desktop Assistant</h2>
         <p class="desktop-assistant-subtitle oak-text-7">On-Device Screen-Aware Writing Assistant Using ScreenCaptureKit, Vision OCR, and Apple Foundation Models  ·  2026 · Local Prototype</p>
-        <p class="desktop-assistant-summary oak-text-3">A 100% local Apple Silicon macOS assistant that monitors a user-selected screen region, extracts changed text via Vision OCR, classifies it on-device with Apple Foundation Models (@Generable structured output), and shows concise answers in a non-activating floating NSPanel without stealing keyboard focus.</p>
+        <p class="desktop-assistant-summary oak-text-3">An on-device Apple Silicon macOS assistant that monitors a user-selected screen region, extracts changed text via Vision OCR, classifies it locally with Apple Foundation Models, and displays concise answers in a non-activating floating panel without stealing keyboard focus.</p>
         <ul class="desktop-assistant-highlights oak-list-1">
-          <li>Scopes ScreenCaptureKit (SCStreamConfiguration.sourceRect) to the selected region at 1-2 FPS with downscaled frame diffing and typing debounce so unchanged text is never re-sent to the model.</li>
-          <li>Isolates untrusted OCR text strictly inside the user prompt behind a swappable TextAnalyzer protocol (AppleFMAnalyzer in v1, designed to support MLX or Ollama) with a callback hook for SQLite FTS5 search.</li>
+          <li>Scopes ScreenCaptureKit capture to the selected region at 1-2 FPS with frame diffing and typing debounce so unchanged text is not re-sent to the model.</li>
+          <li>Isolates untrusted OCR text inside the user prompt behind a swappable model interface (supporting Apple Foundation Models, with extension points for local MLX or Ollama models) and SQLite full-text search.</li>
         </ul>
       </section>
       <section class="bud-entry oak-box-2" aria-label="Bud Entry">
         <h2 class="bud-heading oak-heading-3">Bud</h2>
         <p class="bud-subtitle oak-text-7">Persistent Digital Worker with Isolated Compute, Long-Term Memory, and Human Oversight  ·  2026 · In Development</p>
-        <p class="bud-summary oak-text-3">A persistent, model-agnostic digital worker designed to operate its own dedicated computer environment (Linux VM with browser, filesystem, and desktop applications), retain episodic, procedural, and operational memory across sessions, and coordinate additional AI agents while keeping the human as owner and supervisor.</p>
+        <p class="bud-summary oak-text-3">A persistent, model-agnostic digital worker that runs inside a dedicated Linux VM (browser, filesystem, and desktop apps), retains memory across sessions, and coordinates additional agents while keeping the human as owner and supervisor.</p>
         <ul class="bud-highlights oak-list-1">
           <li>Decouples the assistant identity, operational memory, and an immutable Owner-Only Execution Archive (SQLite) from any single AI model or chat provider so continuity survives restarts and model upgrades.</li>
           <li>Explores employer-centric multi-worker orchestration inside Podman sandboxes with explicit approval boundaries, rollback safeguards, and a spatial control workspace (OpenPlan3D).</li>
@@ -721,8 +721,8 @@
         <p class="remotecommander-subtitle oak-text-7">Human-in-the-Loop Governance Bridge for Browser-Hosted LLM Agents  ·  2026 · Open Source</p>
         <p class="remotecommander-summary oak-text-3">A native macOS (Swift 6 / SwiftUI) desktop bridge enabling browser-hosted LLMs to invoke local shell workflows over OpenAPI 3.1 and MCP/SSE via ephemeral Cloudflare Quick Tunnels.</p>
         <ul class="remotecommander-highlights oak-list-1">
-          <li>Enforces Bearer-token authentication and a 3-tier risk-classification gate (Safe / Moderate / High Risk) with synchronous human approval prompts.</li>
-          <li>Streams real-time stdout/stderr and writes a millisecond-level execution audit log.</li>
+          <li>Enforces Bearer authentication and a three-tier risk gate (Safe, Moderate, High Risk) with synchronous human approval prompts.</li>
+          <li>Streams real-time command output and records a structured execution audit log.</li>
         </ul>
         <p class="remotecommander-links oak-text-2"><a href="https://github.com/faridparsa/Mac-ChatGPT-RemoteCommander" style="color:inherit;text-decoration:underline;">Code</a></p>
       </section>
