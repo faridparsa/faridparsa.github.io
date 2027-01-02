@@ -24,10 +24,10 @@
   .page-page_home { min-block-size: max(100dvh, 108.938rem); block-size: auto; padding: 0rem; overflow-x: clip; background-color: #f7f9fc; font-family: Inter; color: var(--oak-fg); }
   .page-page_home h1, .page-page_home h2 { color: var(--oak-fg); }
   .page-page_home a.oak-link { color: #192bc2; }
-  body:has(> .page-page_1798848482280_1_305) { background-color: #f7f9fc; }
-  .page-page_1798848482280_1_305 { min-block-size: max(100dvh, 181.5rem); block-size: auto; padding: 0rem; overflow-x: clip; background-color: #f7f9fc; font-family: Inter; color: var(--oak-fg); }
-  .page-page_1798848482280_1_305 h1, .page-page_1798848482280_1_305 h2 { color: var(--oak-fg); }
-  .page-page_1798848482280_1_305 a.oak-link { color: #192bc2; }
+  body:has(> .page-page_1798881996103_1_700) { background-color: #f7f9fc; }
+  .page-page_1798881996103_1_700 { min-block-size: max(100dvh, 181.5rem); block-size: auto; padding: 0rem; overflow-x: clip; background-color: #f7f9fc; font-family: Inter; color: var(--oak-fg); }
+  .page-page_1798881996103_1_700 h1, .page-page_1798881996103_1_700 h2 { color: var(--oak-fg); }
+  .page-page_1798881996103_1_700 a.oak-link { color: #192bc2; }
   .oak-site-nav { display: flex; gap: 0.75rem; padding: 0.625rem 1.25rem; background: var(--oak-surface); border-bottom: 1px solid var(--oak-border); }
   .oak-site-nav a { color: inherit; text-decoration: none; font-size: 0.8125rem; font-weight: 500; }
   .oak-site-nav a.active { color: #2563eb; font-weight: 700; }
